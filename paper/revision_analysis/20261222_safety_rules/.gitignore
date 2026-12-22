@@ -1,0 +1,6 @@
+# trial records (release download), the published comparator code, and files the scripts write
+out/
+out_*/
+trial_records_*.tar.gz
+mj2019_code_20261221/
+paper/r23_formal_20261221/fig_*.png

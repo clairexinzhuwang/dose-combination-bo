@@ -1,0 +1,54 @@
+\begin{table}[t]
+\centering
+\small
+\caption{Selection and allocation with 60 participants under the same safety rules: cKG, the four published scores and greedy allocation, the first term of the cKG score alone.}
+\label{tab:scores}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+ & Correct & Participants & Toxic & Participants\\
+ & selection (\%) & at the target & selection (\%) & above the limit\\
+\midrule
+\multicolumn{5}{@{}l}{$4\times4$ grid, limit 30\%}\\
+\quad cKG & 48.7 & 19.9 & 0.1 & 1.8\\
+\quad cEI & 47.1 & 20.0 & 0.1 & 0.6\\
+\quad Thompson sampling & 44.3 & 10.8 & 0.5 & 1.8\\
+\quad tMSE & 47.5 & 5.3 & 1.2 & 12.2\\
+\quad Entropy reduction & 47.3 & 5.5 & 1.0 & 11.7\\
+\quad Greedy (first term) & 3.6 & 2.0 & 0.0 & 0.0\\
+\multicolumn{5}{@{}l}{Cancer}\\
+\quad cKG & 39.1 & 14.9 & 5.1 & 8.5\\
+\quad cEI & 18.9 & 6.3 & 2.3 & 3.7\\
+\quad Thompson sampling & 25.9 & 6.1 & 7.0 & 4.9\\
+\quad tMSE & 39.8 & 7.7 & 9.9 & 13.9\\
+\quad Entropy reduction & 38.8 & 7.3 & 9.1 & 13.2\\
+\quad Greedy (first term) & 31.6 & 10.8 & 3.3 & 6.3\\
+\multicolumn{5}{@{}l}{$4\times4$ grid, limit 35\%}\\
+\quad cKG & 22.1 & 7.6 & 2.4 & 3.8\\
+\quad cEI & 15.3 & 5.4 & 1.1 & 1.4\\
+\quad Thompson sampling & 16.8 & 3.4 & 3.8 & 1.9\\
+\quad tMSE & 24.2 & 4.3 & 9.0 & 7.2\\
+\quad Entropy reduction & 24.7 & 4.1 & 9.4 & 7.0\\
+\quad Greedy (first term) & 1.7 & 0.6 & 0.2 & 0.1\\
+\multicolumn{5}{@{}l}{Sleep apnea, severe}\\
+\quad cKG & 24.4 & 8.7 & 4.6 & 5.8\\
+\quad cEI & 19.4 & 5.7 & 4.5 & 3.9\\
+\quad Thompson sampling & 21.3 & 4.0 & 8.7 & 4.4\\
+\quad tMSE & 29.4 & 3.8 & 21.5 & 15.0\\
+\quad Entropy reduction & 29.3 & 3.6 & 22.0 & 13.6\\
+\quad Greedy (first term) & 0.0 & 0.0 & 0.1 & 0.1\\
+\multicolumn{5}{@{}l}{Sleep apnea, mild to moderate}\\
+\quad cKG & 12.2 & 4.2 & 8.2 & 9.9\\
+\quad cEI & 9.5 & 3.3 & 6.6 & 6.7\\
+\quad Thompson sampling & 12.6 & 2.7 & 13.3 & 7.4\\
+\quad tMSE & 16.3 & 4.2 & 26.1 & 21.0\\
+\quad Entropy reduction & 16.1 & 3.8 & 27.6 & 19.5\\
+\quad Greedy (first term) & 0.0 & 0.0 & 0.1 & 0.2\\
+\bottomrule
+\end{tabular}
+
+\vspace{3pt}
+\begin{minipage}{0.92\linewidth}
+\scriptsize\raggedright
+\textit{Note.} Means over 5,000 simulated trials per design and scenario; greedy allocation, 1,000. Correct and toxic selection: percentage of trials recommending the target and a pair above the limit. Participants: mean number receiving the target and a pair above the limit, of 60. cKG: score~\eqref{eq:score} with $H=100$ and $M$ at its default. Monte Carlo SEs: correct selection 0.4 to 0.7, participants at the target 0.0 to 0.3, toxic selection 0.0 to 0.6, participants above the limit 0.0 to 0.2; greedy allocation, 0.0 to 1.5, 0.0 to 0.5, 0.0 to 0.6 and 0.0 to 0.3. Differences and their SEs, paired by trial: Table~\ref{tab:pairs}.
+\end{minipage}
+\end{table}

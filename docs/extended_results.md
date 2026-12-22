@@ -1,7 +1,8 @@
 # Saved results
 
 `results/` contains the original study outputs. `paper/revision_analysis/`
-contains later analyses of the same records. Additional raw paths and historical
+contains later analyses of the same records and, in `20261222_safety_rules/`,
+the separate study of the revised manuscript. Additional raw paths and historical
 source code are kept in the separate research archive.
 
 ## Files used by the current paper

@@ -1,0 +1,11 @@
+setting,design,share_current_pick,participants_at_pick,dlt,dlt_se
+CB12-S12,greedyM,96.9474,57.206,4.37,0.0851
+CB12-S12,thompson,47.0454,21.344,7.777,0.0746
+CANCER,greedyM,76.6599,36.333,8.974,0.1185
+CANCER,thompson,49.9528,19.7731,7.984,0.0791
+CB12-S4,greedyM,90.9321,48.8221,9.255,0.1161
+CB12-S4,thompson,47.7852,19.9598,11.136,0.0839
+OSA-severe,greedyM,96.5527,51.68,2.228,0.0774
+OSA-severe,thompson,32.4699,11.494,8.009,0.0779
+OSA-mild,greedyM,96.8366,53.478,3.593,0.0828
+OSA-mild,thompson,32.2441,12.126,9.411,0.0798

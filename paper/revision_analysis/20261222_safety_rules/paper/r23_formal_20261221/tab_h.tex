@@ -1,0 +1,43 @@
+\begin{table}[t]
+\centering
+\scriptsize
+\caption{cKG against $H$, the number of patients after the trial (Figure~\ref{fig:h}).}
+\label{tab:h}
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+$H$ & 0 & 30 & 100 & 300 & 1,000 & $\infty$\\
+\midrule
+\multicolumn{7}{@{}l}{$4\times4$ grid, limit 30\%}\\
+\quad Correct selection (\%) & 47.4 & 49.2 & 50.4 & 52.3 & 54.3 & 56.1\\
+\quad Participants at the target & 21.2 & 21.2 & 20.7 & 20.2 & 19.4 & 9.2\\
+\quad Toxic selection (\%) & 0.2 & 0.3 & 0.1 & 0.2 & 0.4 & 0.4\\
+\quad Participants above the limit & 0.9 & 1.2 & 1.8 & 2.3 & 2.9 & 4.3\\
+\multicolumn{7}{@{}l}{Cancer}\\
+\quad Correct selection (\%) & 39.4 & 40.3 & 41.0 & 38.2 & 38.7 & 38.3\\
+\quad Participants at the target & 16.3 & 16.2 & 15.3 & 14.5 & 14.0 & 9.2\\
+\quad Toxic selection (\%) & 2.7 & 3.8 & 4.5 & 4.2 & 5.7 & 7.9\\
+\quad Participants above the limit & 7.3 & 8.0 & 8.4 & 8.3 & 8.6 & 9.1\\
+\multicolumn{7}{@{}l}{$4\times4$ grid, limit 35\%}\\
+\quad Correct selection (\%) & 16.2 & 17.8 & 23.0 & 22.9 & 23.7 & 23.1\\
+\quad Participants at the target & 6.7 & 6.9 & 7.6 & 7.4 & 7.0 & 4.3\\
+\quad Toxic selection (\%) & 1.9 & 2.0 & 2.2 & 2.4 & 2.7 & 4.6\\
+\quad Participants above the limit & 2.3 & 3.2 & 3.8 & 4.3 & 4.6 & 4.9\\
+\multicolumn{7}{@{}l}{Sleep apnea, severe}\\
+\quad Correct selection (\%) & 16.0 & 21.8 & 26.5 & 27.9 & 28.6 & 29.0\\
+\quad Participants at the target & 6.5 & 8.1 & 9.4 & 9.5 & 9.1 & 5.8\\
+\quad Toxic selection (\%) & 2.9 & 2.7 & 4.2 & 5.1 & 5.2 & 8.7\\
+\quad Participants above the limit & 3.0 & 4.4 & 5.8 & 6.9 & 7.7 & 8.3\\
+\multicolumn{7}{@{}l}{Sleep apnea, mild to moderate}\\
+\quad Correct selection (\%) & 10.1 & 12.2 & 13.6 & 13.8 & 13.0 & 14.0\\
+\quad Participants at the target & 3.9 & 4.4 & 4.1 & 4.4 & 4.4 & 3.6\\
+\quad Toxic selection (\%) & 5.1 & 6.5 & 8.9 & 9.2 & 10.1 & 12.3\\
+\quad Participants above the limit & 6.8 & 8.5 & 10.6 & 11.2 & 11.9 & 12.2\\
+\bottomrule
+\end{tabular}
+
+\vspace{3pt}
+\begin{minipage}{0.92\linewidth}
+\scriptsize\raggedright
+\textit{Note.} 1,000 trials per value, the same random outcomes for every $H$. Monte Carlo SEs: correct selection 1.0 to 1.6, participants at the target 0.2 to 0.6, toxic selection 0.1 to 1.0, participants above the limit 0.1 to 0.3.
+\end{minipage}
+\end{table}

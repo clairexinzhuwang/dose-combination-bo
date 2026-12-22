@@ -1,0 +1,32 @@
+\begin{table}[t]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\caption{Efficacy shortfall of the recommended pair and DLTs per trial.}
+\label{tab:extra}
+\begin{tabular}{@{}lccccccc@{}}
+\toprule
+ & cKG & cEI & Thompson & tMSE & Entropy & Greedy & Comb-\\
+ & & & sampling & & reduction & (first term) & BOIN12\\
+\midrule
+\multicolumn{8}{@{}l}{\textit{Efficacy shortfall of the recommended pair}}\\
+\quad $4\times4$ grid, limit 30\% & 12.1 & 13.1 & 13.2 & 12.7 & 12.9 & 25.4 & 10.0\\
+\quad Cancer & 4.5 & 9.6 & 7.2 & 4.5 & 5.5 & 7.4 & 4.4\\
+\quad $4\times4$ grid, limit 35\% & 18.2 & 21.2 & 21.8 & 17.8 & 17.2 & 29.4 & 13.6\\
+\quad Sleep apnea, severe & 3.3 & 4.3 & 3.3 & 2.0 & 2.1 & 11.4 & 2.1\\
+\quad Sleep apnea, mild to moderate & 2.9 & 3.4 & 2.9 & 2.4 & 2.5 & 5.3 & 2.2\\
+\multicolumn{8}{@{}l}{\textit{DLTs per trial}}\\
+\quad $4\times4$ grid, limit 30\% & 8.7 & 8.0 & 7.8 & 13.2 & 12.8 & 4.4 & 10.1\\
+\quad Cancer & 9.5 & 7.8 & 8.0 & 11.3 & 11.1 & 9.0 & 10.6\\
+\quad $4\times4$ grid, limit 35\% & 13.4 & 12.1 & 11.1 & 14.9 & 14.6 & 9.3 & 14.0\\
+\quad Sleep apnea, severe & 9.8 & 8.3 & 8.0 & 13.9 & 13.1 & 2.2 & 9.6\\
+\quad Sleep apnea, mild to moderate & 11.4 & 9.5 & 9.4 & 15.4 & 14.7 & 3.6 & 13.1\\
+\bottomrule
+\end{tabular}
+
+\vspace{3pt}
+\begin{minipage}{0.92\linewidth}
+\scriptsize\raggedright
+\textit{Note.} Shortfall: efficacy of the target minus that of the recommended pair, over trials that recommended an acceptable pair; response-rate percentage points on the grids, percentage points of tumor change in cancer and events per hour in sleep apnea. The first 1,000 trials of each design and scenario in Tables~\ref{tab:scores} and~\ref{tab:main}, each of 60 participants. Monte Carlo SEs: shortfall 0.0 to 0.4, DLTs 0.1.
+\end{minipage}
+\end{table}

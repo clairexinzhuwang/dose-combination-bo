@@ -1,0 +1,64 @@
+\begin{table}[t]
+\centering
+\scriptsize
+\caption{Differences between cKG and each other design with 60 participants, with Monte Carlo SEs.}
+\label{tab:pairs}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+ & Correct & Participants & Toxic & Participants\\
+ & selection (\%) & at the target & selection (\%) & above the limit\\
+\midrule
+\multicolumn{5}{@{}l}{$4\times4$ grid, limit 30\%}\\
+\quad cKG $-$ cEI & $+$1.6 (0.8) & $-$0.1 (0.3) & 0.0 (0.1) & $+$1.2 ($<$0.1)\\
+\quad cKG $-$ Thompson sampling & $+$4.4 (0.9) & $+$9.1 (0.3) & $-$0.4 (0.1) & 0.0 (0.1)\\
+\quad cKG $-$ tMSE & $+$1.2 (0.9) & $+$14.6 (0.3) & $-$1.1 (0.2) & $-$10.4 (0.1)\\
+\quad cKG $-$ Entropy reduction & $+$1.4 (0.9) & $+$14.4 (0.3) & $-$0.9 (0.1) & $-$9.9 (0.1)\\
+\quad cKG $-$ Greedy (first term)$^\ast$ & $+$46.8 (1.6) & $+$18.7 (0.6) & $+$0.1 (0.1) & $+$1.7 (0.1)\\
+\quad cKG $-$ Comb-BOIN12, continuous efficacy & $-$23.1 (0.9) & $-$3.7 (0.3) & $-$0.2 (0.1) & $-$3.0 (0.1)\\
+\quad cKG $-$ Comb-BOIN12, binary response & $-$11.0 (1.0) & $+$1.4 (0.3) & $-$1.1 (0.2) & $-$3.1 (0.1)\\
+\quad cKG $-$ Mozgunov and Jaki & $-$1.2 (1.7) & $+$5.7 (0.4) & $+$0.1 ($<$0.1) & $-$7.4 (0.2)\\
+\multicolumn{5}{@{}l}{Cancer}\\
+\quad cKG $-$ cEI & $+$20.2 (0.9) & $+$8.6 (0.3) & $+$2.9 (0.4) & $+$4.8 (0.2)\\
+\quad cKG $-$ Thompson sampling & $+$13.2 (0.9) & $+$8.8 (0.2) & $-$1.8 (0.5) & $+$3.5 (0.1)\\
+\quad cKG $-$ tMSE & $-$0.7 (0.9) & $+$7.2 (0.2) & $-$4.8 (0.5) & $-$5.5 (0.2)\\
+\quad cKG $-$ Entropy reduction & $+$0.2 (0.9) & $+$7.6 (0.2) & $-$4.0 (0.5) & $-$4.7 (0.2)\\
+\quad cKG $-$ Greedy (first term)$^\ast$ & $+$9.4 (2.1) & $+$4.5 (0.7) & $+$1.2 (0.8) & $+$2.1 (0.4)\\
+\quad cKG $-$ Comb-BOIN12, continuous efficacy & $-$8.1 (1.0) & $+$5.5 (0.2) & $-$2.4 (0.5) & $-$3.7 (0.1)\\
+\quad cKG $-$ Comb-BOIN12, binary response & $+$2.4 (0.9) & $+$5.7 (0.2) & $-$5.2 (0.5) & $-$3.7 (0.1)\\
+\quad cKG $-$ Mozgunov and Jaki & $+$23.8 (1.3) & $+$0.5 (0.4) & $+$3.9 (0.5) & $-$4.7 (0.3)\\
+\multicolumn{5}{@{}l}{$4\times4$ grid, limit 35\%}\\
+\quad cKG $-$ cEI & $+$6.8 (0.7) & $+$2.2 (0.2) & $+$1.3 (0.3) & $+$2.4 (0.1)\\
+\quad cKG $-$ Thompson sampling & $+$5.3 (0.7) & $+$4.2 (0.2) & $-$1.4 (0.3) & $+$1.9 (0.1)\\
+\quad cKG $-$ tMSE & $-$2.1 (0.8) & $+$3.3 (0.2) & $-$6.6 (0.4) & $-$3.4 (0.1)\\
+\quad cKG $-$ Entropy reduction & $-$2.6 (0.8) & $+$3.6 (0.2) & $-$7.0 (0.4) & $-$3.2 (0.1)\\
+\quad cKG $-$ Greedy (first term)$^\ast$ & $+$21.3 (1.4) & $+$7.0 (0.4) & $+$2.0 (0.5) & $+$3.7 (0.2)\\
+\quad cKG $-$ Comb-BOIN12, continuous efficacy & $-$10.6 (0.9) & $-$4.4 (0.3) & $-$13.2 (0.5) & $-$2.0 (0.1)\\
+\quad cKG $-$ Comb-BOIN12, binary response & $-$6.2 (0.8) & $-$2.4 (0.2) & $-$10.0 (0.5) & $-$0.9 (0.1)\\
+\quad cKG $-$ Mozgunov and Jaki & $+$12.7 (1.1) & $-$1.6 (0.3) & $+$1.9 (0.3) & $-$6.8 (0.3)\\
+\multicolumn{5}{@{}l}{Sleep apnea, severe}\\
+\quad cKG $-$ cEI & $+$5.0 (0.8) & $+$3.0 (0.2) & $+$0.1 (0.4) & $+$1.9 (0.1)\\
+\quad cKG $-$ Thompson sampling & $+$3.0 (0.8) & $+$4.8 (0.2) & $-$4.1 (0.5) & $+$1.5 (0.1)\\
+\quad cKG $-$ tMSE & $-$5.1 (0.9) & $+$5.0 (0.2) & $-$16.8 (0.6) & $-$9.2 (0.1)\\
+\quad cKG $-$ Entropy reduction & $-$5.0 (0.9) & $+$5.2 (0.2) & $-$17.4 (0.6) & $-$7.8 (0.1)\\
+\quad cKG $-$ Greedy (first term)$^\ast$ & $+$26.5 (1.4) & $+$9.4 (0.4) & $+$4.1 (0.6) & $+$5.7 (0.2)\\
+\quad cKG $-$ Comb-BOIN12, continuous efficacy & $-$9.7 (0.9) & $-$0.9 (0.3) & $-$4.4 (0.5) & $+$0.8 (0.1)\\
+\quad cKG $-$ Comb-BOIN12, binary response & $-$3.3 (0.9) & $+$1.6 (0.2) & $-$3.6 (0.5) & $+$1.4 (0.1)\\
+\quad cKG $-$ Mozgunov and Jaki & $+$20.3 (0.9) & $+$6.3 (0.2) & $+$2.8 (0.5) & $+$1.1 (0.1)\\
+\multicolumn{5}{@{}l}{Sleep apnea, mild to moderate}\\
+\quad cKG $-$ cEI & $+$2.7 (0.6) & $+$0.9 (0.1) & $+$1.7 (0.5) & $+$3.3 (0.2)\\
+\quad cKG $-$ Thompson sampling & $-$0.4 (0.6) & $+$1.5 (0.1) & $-$5.1 (0.6) & $+$2.5 (0.2)\\
+\quad cKG $-$ tMSE & $-$4.2 (0.7) & 0.0 (0.1) & $-$17.8 (0.7) & $-$11.0 (0.2)\\
+\quad cKG $-$ Entropy reduction & $-$3.9 (0.7) & $+$0.4 (0.1) & $-$19.4 (0.7) & $-$9.5 (0.2)\\
+\quad cKG $-$ Greedy (first term)$^\ast$ & $+$13.6 (1.1) & $+$4.1 (0.3) & $+$8.8 (0.9) & $+$10.3 (0.3)\\
+\quad cKG $-$ Comb-BOIN12, continuous efficacy & $-$1.4 (0.7) & $-$0.2 (0.1) & $-$41.2 (0.8) & $-$7.6 (0.2)\\
+\quad cKG $-$ Comb-BOIN12, binary response & $-$0.2 (0.7) & 0.0 (0.1) & $-$35.6 (0.8) & $-$5.4 (0.2)\\
+\quad cKG $-$ Mozgunov and Jaki & $+$6.6 (0.9) & $-$1.3 (0.2) & $+$1.3 (0.9) & $-$9.6 (0.3)\\
+\bottomrule
+\end{tabular}
+
+\vspace{3pt}
+\begin{minipage}{0.92\linewidth}
+\scriptsize\raggedright
+\textit{Note.} 5,000 trials per design and scenario, all in cohorts of two; $^\ast$greedy allocation, the first 1,000. Under every design except that of Mozgunov and Jaki, participant $k$ of trial $r$ has the same random efficacy deviation and DLT variable, so these differences are paired by trial; the code of Mozgunov and Jaki simulates its own outcomes (1,000 trials), and its differences are unpaired.
+\end{minipage}
+\end{table}

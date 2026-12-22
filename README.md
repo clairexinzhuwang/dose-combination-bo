@@ -19,6 +19,13 @@ Versioned repository copies of the [article](paper/Main_Manuscript.pdf) and
 [supporting information](paper/Supporting_Information.pdf) are also included,
 along with [both in one PDF](paper/Complete_Manuscript.pdf).
 
+## Revised study (December 2026)
+
+Code and results for the revised manuscript, *Bayesian Optimization with Safety
+Rules for Two-Drug Dose Finding* (in preparation), are in
+[paper/revision_analysis/20261222_safety_rules](paper/revision_analysis/20261222_safety_rules/).
+The rest of this repository corresponds to version 1 of the paper, cited above.
+
 ## Install and run
 
 Python 3.10 or later is required; Python 3.12 is the tested configuration.

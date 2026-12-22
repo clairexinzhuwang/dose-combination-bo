@@ -1,5 +1,9 @@
 # Changelog
 
+## Research record — 2026-12-22
+
+- Add the simulation study of the revised manuscript under `paper/revision_analysis/20261222_safety_rules/`; its trial records are the release download `safety-rules-study-20261222`. The software and the version-1 files are unchanged.
+
 ## 0.2.1rc5 — 2026-10-06
 
 - Use `dose-combination-bo` for the software and command, and `dose_combination_bo` for Python imports.
