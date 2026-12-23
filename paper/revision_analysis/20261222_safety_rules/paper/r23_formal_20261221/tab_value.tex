@@ -12,19 +12,19 @@
 \midrule
 \multicolumn{9}{@{}l}{\textit{The 60 participants}}\\
 \quad $4\times4$ grid, limit 30\% & 54.6 & 55.9 & 40.1 & 13.1 & 15.3 & 39.2 & 51.9 & 45.7\\
-\quad Cancer & $-$8.4 & $-$66.6 & $-$83.2 & $-$67.4 & $-$71.3 & $-$42.0 & $-$48.0 & $-$49.0\\
+\quad Cancer & $-$8.4 & $-$66.6 & $-$83.2 & $-$67.4 & $-$71.3 & $-$42.0 & $-$47.7 & $-$48.8\\
 \quad $4\times4$ grid, limit 35\% & 33.5 & 29.3 & 19.8 & 26.2 & 25.4 & 13.1 & 39.3 & 36.7\\
 \quad Sleep apnea, severe & 52.8 & 47.0 & 42.2 & 37.1 & 38.8 & 12.3 & 58.4 & 54.2\\
 \quad Sleep apnea, mild to moderate & 44.4 & 43.7 & 41.4 & 37.2 & 37.7 & 30.1 & 39.2 & 40.5\\
 \multicolumn{9}{@{}l}{\textit{Later patients, at the recommended pair}}\\
 \quad $4\times4$ grid, limit 30\% & 70.8 & 68.8 & 67.9 & 69.5 & 69.5 & 40.2 & 84.8 & 76.7\\
-\quad Cancer & 43.5 & $-$14.1 & 12.7 & 42.3$^\dagger$ & 36.5 & 14.3 & 67.5 & 41.6$^\dagger$\\
+\quad Cancer & 43.5 & $-$14.1 & 12.7 & 42.3$^\dagger$ & 36.5 & 14.3 & 67.1 & 41.3$^\dagger$\\
 \quad $4\times4$ grid, limit 35\% & 46.9 & 39.7 & 37.6 & 47.4$^\dagger$ & 47.3$^\dagger$ & 17.1 & 57.7 & 54.9\\
 \quad Sleep apnea, severe & 70.6 & 64.5 & 68.4 & 66.2 & 66.2 & 13.4 & 79.2 & 76.4\\
 \quad Sleep apnea, mild to moderate & 55.9 & 52.4 & 53.6 & 50.7 & 49.6 & 30.7 & 38.6 & 39.8\\
 \multicolumn{9}{@{}l}{\textit{Total: participants and 100 later patients}}\\
 \quad $4\times4$ grid, limit 30\% & 64.7 & 64.0$^\dagger$ & 57.5 & 48.3 & 49.1 & 39.8 & 72.5 & 65.1$^\dagger$\\
-\quad Cancer & 24.0 & $-$33.8 & $-$23.3 & 1.1 & $-$3.9 & $-$6.9 & 24.2$^\dagger$ & 7.6\\
+\quad Cancer & 24.0 & $-$33.8 & $-$23.3 & 1.1 & $-$3.9 & $-$6.9 & 24.0$^\dagger$ & 7.5\\
 \quad $4\times4$ grid, limit 35\% & 41.9 & 35.8 & 30.9 & 39.5 & 39.1 & 15.6 & 50.8 & 48.1\\
 \quad Sleep apnea, severe & 63.9 & 58.0 & 58.6 & 55.3 & 55.9 & 13.0 & 71.4 & 68.1\\
 \quad Sleep apnea, mild to moderate & 51.6 & 49.1 & 49.1 & 45.6 & 45.2 & 30.4 & 38.8 & 40.1\\
@@ -34,6 +34,6 @@
 \vspace{3pt}
 \begin{minipage}{0.92\linewidth}
 \scriptsize\raggedright
-\textit{Note.} A person who receives pair $d$ gains $e(d)$ if $d$ is acceptable and $M$ otherwise (Section~\ref{sec:methods}), evaluated at the true surfaces. Entries are the mean gain above $M$ per person as a percentage of $e(d^*)-M$, the gain above $M$ at the target: 100 is every person at the target and 0 every person at $M$. Later patients receive the recommended pair; the total weights the first block by 60 and the second by 100. A participant not enrolled after an early stop and the later patients of a trial without a recommendation count as $M$ (at most 0.5\% of trials under the scores and 2.3\% under Comb-BOIN12). Entries are negative where the assigned pairs have mean efficacy below $M$, as four of the six acceptable pairs in cancer have (mean tumor growth). The six scores run under the same safety rules; Comb-BOIN12 is a complete design with its own model and rules, run with continuous efficacy or with its binary response, with the contour for the final recommendation (Table~\ref{tab:main}). Every design has the same random outcomes; 60 participants; 5,000 trials per design and scenario. Greedy allocation has 1,000 trials and is compared with cKG in the same 1,000, where the totals of cKG are 65.3, 26.4, 43.3, 65.0 and 51.9. $^\dagger$Within two SEs of cKG, paired by trial. SEs of the differences from cKG: participants 0.2 to 1.2, later patients 0.5 to 1.9, total 0.4 to 1.5; greedy allocation, 0.5 to 2.7, 0.9 to 4.0 and 0.7 to 3.4.
+\textit{Note.} A person who receives pair $d$ gains $e(d)$ if $d$ is acceptable and $M$ otherwise (Section~\ref{sec:methods}), evaluated at the true surfaces. Entries are the mean gain above $M$ per person as a percentage of $e(d^*)-M$, the gain above $M$ at the target: 100 is every person at the target and 0 every person at $M$. Later patients receive the recommended pair; the total weights the first block by 60 and the second by 100. A participant not enrolled after an early stop and the later patients of a trial without a recommendation count as $M$ (at most 0.5\% of trials under the scores and 2.9\% under Comb-BOIN12). Entries are negative where the assigned pairs have mean efficacy below $M$, as four of the six acceptable pairs in cancer have (mean tumor growth). The six scores run under the same safety rules; Comb-BOIN12 is a complete design with its own model and rules, run with continuous efficacy or with its binary response, with the contour for the final recommendation (Table~\ref{tab:main}). Every design has the same random outcomes; 60 participants; 5,000 trials per design and scenario. Greedy allocation has 1,000 trials and is compared with cKG in the same 1,000, where the totals of cKG are 65.3, 26.4, 43.3, 65.0 and 51.9. $^\dagger$Within two SEs of cKG, paired by trial. SEs of the differences from cKG: participants 0.2 to 1.2, later patients 0.5 to 1.9, total 0.4 to 1.5; greedy allocation, 0.5 to 2.7, 0.9 to 4.0 and 0.7 to 3.4.
 \end{minipage}
 \end{table}

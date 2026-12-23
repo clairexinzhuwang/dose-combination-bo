@@ -14,7 +14,7 @@ def load(pat): return {int(r["replicate"]): r for f in glob.glob(str(pat)) for r
 SETS = [("A", d, "out_formal") for d in (CK, "cEI", "tMSE", "entropy")] + [("B", d, None) for d in ("greedyM", "thompson")]
 OUT = []; TOT = {"A": Counter(), "B": Counter()}; BY = Counter()
 for n, (s, tau, td) in RF.SET.items():
-    lev = np.array(s["levels"]); up = (lev[:, None] <= lev[None]).all(2); h = np.array(s["h"]); k0 = len(s["start"])
+    V.E.configure(s); lev = np.array(s["levels"]); up = (lev[:, None] <= lev[None]).all(2); h = np.array(s["h"]); k0 = len(s["start"])
     for grp, d, folder in SETS:
         folder = folder or ("out_more" if n in RF.FIVE else "out_more_held"); R = load(DF / folder / f"{n}__{d}__{tau:.4f}__fix85__*.csv"); assert len(R) == 1000, (n, d, len(R))
         c = Counter()

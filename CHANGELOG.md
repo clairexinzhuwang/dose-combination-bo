@@ -1,5 +1,9 @@
 # Changelog
 
+## Research record — 2026-12-23
+
+- Update the study under `paper/revision_analysis/20261222_safety_rules/`: Comb-BOIN12 in the cancer scenario uses its article's elimination bound at the starting pair (0.85), and the results that depend on it are regenerated. The trial records are the release download `safety-rules-study-20261223`. The software and the version-1 files are unchanged.
+
 ## Research record — 2026-12-22
 
 - Add the simulation study of the revised manuscript under `paper/revision_analysis/20261222_safety_rules/`; its trial records are the release download `safety-rules-study-20261222`. The software and the version-1 files are unchanged.

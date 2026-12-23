@@ -154,7 +154,7 @@ def rule():
 \vspace{3pt}
 \begin{minipage}{0.92\linewidth}
 \scriptsize\raggedright
-\textit{Note.} Mean paired difference over 1,000 trials (SE); correct and toxic selection in percentage points. One cutoff: a pair is treated and recommended while $P(d)\ge\tau_0$, no pair is eliminated, the rule after a DLT closes untried pairs only, and every trial ends with a recommendation.
+\textit{Note.} Mean paired difference over 1,000 trials (SE); correct and toxic selection in percentage points. One cutoff: a pair is treated and recommended while $P(d)\ge\tau_0$, no pair is eliminated, the rule after a DLT closes untested pairs only, and every trial ends with a recommendation.
 \end{minipage}
 \end{table}
 """)
@@ -199,7 +199,7 @@ def mech():
     write("mech", r"""\begin{table}[t]
 \centering
 \small
-\caption{Allocation by score: share of cohorts after the starting cohorts assigned to the pair the design would recommend at that time, and mean participants at the pair finally recommended (trials with a recommendation), over 1,000 trials of 60 participants per design and scenario.}
+\caption{Allocation by score: share of cohorts after the starting cohorts, among those assigned when some pair would be recommended, that received that pair, and mean participants at the pair finally recommended (trials with a recommendation), over 1,000 trials of 60 participants per design and scenario.}
 \label{tab:mech}
 \begin{tabular}{@{}lcccccc@{}}
 \toprule
@@ -289,7 +289,7 @@ def appd():
 \vspace{3pt}
 \begin{minipage}{0.92\linewidth}
 \scriptsize\raggedright
-\textit{Note.} CB12-c: Comb-BOIN12 with the efficacy outcome in place of its binary response (Appendix~\ref{sec:app_cb12c}), the continuous-efficacy version of Table~\ref{tab:main}, with the contour. 1,000 trials per design and scenario; differences, cKG minus CB12-c, with SEs computed without pairing; Table~\ref{tab:pairs} reports paired differences over 5,000 trials on the five main surfaces. $^a$No pair is acceptable; the entries under correct selection are the percentages of trials ending without a recommendation.
+\textit{Note.} CB12-c: Comb-BOIN12 with the efficacy outcome in place of its binary response (Appendix~\ref{sec:app_cb12c}), the continuous-efficacy version of Table~\ref{tab:main}, with the contour. 1,000 trials per design and scenario; differences, cKG minus CB12-c, with SEs paired by trial; Table~\ref{tab:pairs} reports the differences over 5,000 trials on the five main surfaces. $^a$No pair is acceptable; the entries under correct selection are the percentages of trials ending without a recommendation.
 \end{minipage}
 \end{table}
 """)
@@ -370,7 +370,7 @@ def value():
         assert all(abs((60 * float(T[(n, d)]["part"]) + 100 * float(T[(n, d)]["later"])) / 160 - float(T[(n, d)]["total"])) < 1e-4 for d in ALL), n
     se = lambda k, D: rng([T[(n, d)]["dse_" + k] for n in FIVE for d in D])
     frac = lambda D: max(max(int(T[(n, d)]["stopped_early"]), int(T[(n, d)]["no_recommendation"])) / int(T[(n, d)]["trials"]) for n in FIVE for d in D)
-    assert frac(S6) <= .005 and f"{100 * frac(CB):.1f}" == "2.3", (frac(S6), frac(CB))
+    assert frac(S6) <= .005 and f"{100 * frac(CB):.1f}" == "2.9", (frac(S6), frac(CB))
     k1 = ", ".join(f1(T[(n, "cKG-1k")]["total"]) for n in FIVE[:-1]) + " and " + f1(T[(FIVE[-1], "cKG-1k")]["total"])
     write("value", r"""\begin{table}[t]
 \centering
@@ -391,7 +391,7 @@ def value():
 \vspace{3pt}
 \begin{minipage}{0.92\linewidth}
 \scriptsize\raggedright
-\textit{Note.} A person who receives pair $d$ gains $e(d)$ if $d$ is acceptable and $M$ otherwise (Section~\ref{sec:methods}), evaluated at the true surfaces. Entries are the mean gain above $M$ per person as a percentage of $e(d^*)-M$, the gain above $M$ at the target: 100 is every person at the target and 0 every person at $M$. Later patients receive the recommended pair; the total weights the first block by 60 and the second by 100. A participant not enrolled after an early stop and the later patients of a trial without a recommendation count as $M$ (at most 0.5\% of trials under the scores and 2.3\% under Comb-BOIN12). Entries are negative where the assigned pairs have mean efficacy below $M$, as four of the six acceptable pairs in cancer have (mean tumor growth). The six scores run under the same safety rules; Comb-BOIN12 is a complete design with its own model and rules, run with continuous efficacy or with its binary response, with the contour for the final recommendation (Table~\ref{tab:main}). Every design has the same random outcomes; 60 participants; 5,000 trials per design and scenario. Greedy allocation has 1,000 trials and is compared with cKG in the same 1,000, where the totals of cKG are """ + k1 + r""". $^\dagger$Within two SEs of cKG, paired by trial. SEs of the differences from cKG: participants """ + se("part", S4 + CB) + ", later patients " + se("later", S4 + CB) + ", total " + se("total", S4 + CB) + "; greedy allocation, " + se("part", ["greedyM"]) + ", " + se("later", ["greedyM"]) + " and " + se("total", ["greedyM"]) + r""".
+\textit{Note.} A person who receives pair $d$ gains $e(d)$ if $d$ is acceptable and $M$ otherwise (Section~\ref{sec:methods}), evaluated at the true surfaces. Entries are the mean gain above $M$ per person as a percentage of $e(d^*)-M$, the gain above $M$ at the target: 100 is every person at the target and 0 every person at $M$. Later patients receive the recommended pair; the total weights the first block by 60 and the second by 100. A participant not enrolled after an early stop and the later patients of a trial without a recommendation count as $M$ (at most 0.5\% of trials under the scores and 2.9\% under Comb-BOIN12). Entries are negative where the assigned pairs have mean efficacy below $M$, as four of the six acceptable pairs in cancer have (mean tumor growth). The six scores run under the same safety rules; Comb-BOIN12 is a complete design with its own model and rules, run with continuous efficacy or with its binary response, with the contour for the final recommendation (Table~\ref{tab:main}). Every design has the same random outcomes; 60 participants; 5,000 trials per design and scenario. Greedy allocation has 1,000 trials and is compared with cKG in the same 1,000, where the totals of cKG are """ + k1 + r""". $^\dagger$Within two SEs of cKG, paired by trial. SEs of the differences from cKG: participants """ + se("part", S4 + CB) + ", later patients " + se("later", S4 + CB) + ", total " + se("total", S4 + CB) + "; greedy allocation, " + se("part", ["greedyM"]) + ", " + se("later", ["greedyM"]) + " and " + se("total", ["greedyM"]) + r""".
 \end{minipage}
 \end{table}
 """)
@@ -507,7 +507,7 @@ def review():
 \vspace{3pt}
 \begin{minipage}{0.92\linewidth}
 \scriptsize\raggedright
-\textit{Note.} One, one cutoff; Three, the three decisions (the first 1,000 trials of Table~\ref{tab:scores}); $\tau_1$ off, a treated pair needs $P(d)\ge\tau_0$, as an untried one; Six, the recommendation is restricted to pairs with at least six participants. 1,000 trials of 60 participants per cell, on the same random outcomes. Monte Carlo SEs """ + se + r""" points.""" + abv + r"""
+\textit{Note.} One, one cutoff; Three, the three decisions (the first 1,000 trials of Table~\ref{tab:scores}); $\tau_1$ off, a treated pair needs $P(d)\ge\tau_0$, as an untested one; Six, the recommendation is restricted to pairs with at least six participants. 1,000 trials of 60 participants per cell, on the same random outcomes. Monte Carlo SEs """ + se + r""" points.""" + abv + r"""
 \end{minipage}
 \end{table}
 """)

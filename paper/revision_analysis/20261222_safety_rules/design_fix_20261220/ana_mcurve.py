@@ -67,7 +67,7 @@ if sys.argv[1:] != ["appd"]:
             print(f"    {d:12s} ({cm[0]:.1f} correct, {cm[2]:.1f} toxic): k no worse on both = {[f'{o[0]:+.1f}' for o in out if o[5]]}; of these better on one = {[f'{o[0]:+.1f}' for o in out if o[6]]}")
     wcsv("FORMAL_MCURVE.csv", rows); wcsv("FORMAL_MCURVE_VS.csv", vs)
     if ends: wcsv("FORMAL_MCURVE_ENDS.csv", ends); wcsv("FORMAL_MCURVE_STEPS.csv", steps)
-print("\n[Appendix D] cKG (formal) v Comb-BOIN12 given the continuous efficacy (out_cb12c), unpaired; Comb-BOIN12 published (binary) beside")
+print("\n[Appendix D] cKG (formal) v Comb-BOIN12 given the continuous efficacy (out_cb12c), paired by trial; Comb-BOIN12 published (binary) beside")
 AD = []
 for n in RF.SET:
     s, tau, td = RF.SET[n]; ck = load(OUT / f"{n}__{CK}__{tau:.4f}__fix85__*.csv")
@@ -76,7 +76,7 @@ for n in RF.SET:
         for r in csv.DictReader(open(f)):
             if int(r["replicate"]) < 1000: cc[int(r["replicate"])] = r
     if len(ck) < 1000 or len(cc) < 1000: print(f"  {n}: incomplete (cKG {len(ck)}, continuous {len(cc)})"); continue
-    A, B = X(s, ck), X(s, cc, "contour"); ma, sa = ms(A); mb, sb = ms(B); d = ma - mb; se = np.sqrt(sa ** 2 + sb ** 2)
+    A, B = X(s, ck), X(s, cc, "contour"); ma, sa = ms(A); mb, sb = ms(B); d = ma - mb; assert set(ck) == set(cc); se = ms(A - B)[1]   # paired by trial
     pub = T1.get((n, "Comb-BOIN12"))
     AD.append(dict(setting=n, **{f"ckg_{M_[t]}": round(ma[t], 4) for t in range(5)}, **{f"cc_{M_[t]}": round(mb[t], 4) for t in range(5)},
                    **{f"d_{M_[t]}": round(d[t], 4) for t in range(5)}, **{f"se_{M_[t]}": round(se[t], 4) for t in range(5)}))

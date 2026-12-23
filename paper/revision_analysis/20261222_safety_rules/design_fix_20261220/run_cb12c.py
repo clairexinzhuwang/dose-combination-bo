@@ -12,7 +12,7 @@ def fam():
     import run_r23 as RR
     F = {}; osa = J(N16 / "osa/SETTINGS_OSA.json"); can = J(N16 / "cancer_20261217/SETTINGS_CANCER.json"); rev = J(N16 / "review_runs_20261217/SETTINGS_REV.json"); near = J(R2 / "mainline_20261219/near_limit_20261219/SETTINGS_NEAR.json")
     for n in ("OSA-mild", "OSA-severe"): F[n] = (osa[n], .3, 10., None, (N16 / "comb12/out/cb12.csv", lambda r: float(r["target"]) == .3 and float(r["c"]) == 10.))
-    F["CANCER"] = (can["CANCER"], .3, 30., None, (N16 / "cancer_20261217/cb12_cancer.csv", lambda r: True))
+    F["CANCER"] = (can["CANCER"], .3, 30., .85, (N16 / "cancer_20261217/cb12_cancer.csv", lambda r: True))
     for n in ("CB12-S4", "CB12-S12"): F[n] = (rev[n], rev[n]["phi"], 0., .85, (N16 / "review_runs_20261217/cb12_rev.csv", lambda r: True))
     for n, s in near.items():
         if n not in F: F[n] = (s, s["phi"], 0., .85, (R2 / "mainline_20261219/near_limit_20261219/cb12_near.csv", lambda r: True))

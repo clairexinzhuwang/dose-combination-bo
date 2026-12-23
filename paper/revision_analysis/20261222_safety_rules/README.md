@@ -24,11 +24,11 @@ version 1 of the paper.
 ## Reproducing the numbers
 
 The trial records (9,171 files, 165 MB unpacked) are the download
-`trial_records_20261222.tar.gz` of the release `safety-rules-study-20261222`.
+`trial_records_20261223.tar.gz` of the release `safety-rules-study-20261223`.
 Unpack it in this folder:
 
 ```bash
-tar -xzf trial_records_20261222.tar.gz
+tar -xzf trial_records_20261223.tar.gz
 shasum -a 256 -c RECORDS.sha256
 ```
 
@@ -39,6 +39,11 @@ out byte-identical to the committed one.
 
 ## Notes
 
+- Updated 2026-12-23. In the cancer scenario Comb-BOIN12 now uses the elimination
+  bound its article gives for the starting pair, 0.85 (0.95 in the first
+  release); its trial records there and the results that depend on them were
+  regenerated. The SEs of `tab_appd.tex` are now paired by trial, and
+  `check_fallback.py` sets the prior of each scenario.
 - The runners are kept as the record of how the trial files were produced. They
   were run on macOS (their resource guard calls `sysctl`), and their `test`
   modes compare with earlier record folders that are not included.
