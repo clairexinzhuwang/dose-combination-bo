@@ -3,9 +3,8 @@
 fig_size.pdf (main text): rows = correct selection, participants at the target, toxic selection, participants above the limit; columns = the
 five scenarios; x = 20 to 60 participants; one line per design. fig_loss.pdf (Supporting Information): the loss of Willard et al., same layout,
 one row. Values from design_fix_20261220/FORMAL_SIZE.csv (ana_size.py); same style as fig_h.py / fig_m.py (fig_common.py).
-Rows b and d in % of participants; dashed line in row d at the feasibility
-bound of escalation with overdose control, 25% of participants (Babb et al. 1998, Stat Med 17:1103, Section 1 and simulations;
-Shi and Yin 2013, Stat Med, combinations, "say alpha = 0.25")."""
+Rows b and d in % of participants. Dashed reference levels: 30% toxic selection (Willard et al. 2026) and 25% of participants above the limit
+(escalation with overdose control: Babb et al. 1998; Shi and Yin 2013)."""
 import csv, sys
 from pathlib import Path
 H = Path(__file__).resolve().parent; DF = H.parents[1] / "design_fix_20261220"; sys.path.insert(0, str(H))
@@ -43,11 +42,10 @@ def draw(rows, path, height, legend_y, D=MAIN):
                 if not pts: continue
                 x, y = zip(*pts); top = max(top, max(y))
                 ax.plot(x, y, color=c, lw=lw, marker=m, ms=ms, mfc=c if d == "cKG" else "white", mec=c, mew=0.8, zorder=4 if d == "cKG" else 3)
-            if key in REF: top = max(top, REF[key])
-            st, tp = nice(top * 1.08 if top > 0 else 1); ax.set_ylim(0, tp); ax.set_yticks([st * q for q in range(int(round(tp / st)) + 1)])
-            if key in REF:
-                ax.axhline(REF[key], color="0.35", lw=0.7, ls=(0, (3, 2)), zorder=2)
-                if j == 0: ax.text(17, REF[key] * 1.03, "EWOC bound", fontsize=5.6, color="0.3", va="bottom", ha="left")
+            ref = REF.get(key)
+            if ref: assert top < 40; ax.set_ylim(0, 40); ax.set_yticks([0, 10, 20, 30, 40]); ax.axhline(ref, color="0.35", lw=0.7, ls=(0, (3, 2)), zorder=2)
+            else: st, tp = nice(top * 1.08 if top > 0 else 1); ax.set_ylim(0, tp); ax.set_yticks([st * q for q in range(int(round(tp / st)) + 1)])
+            if ref and j == 0: ax.text(17, ref + 0.8, f"{ref:.0f}% reference", fontsize=5.6, color="0.3", va="bottom", ha="left")
             ax.set_xlim(16, 64); ax.set_xticks(NS); ax.set_xticklabels([str(N) for N in NS], fontsize=6)
             ax.grid(axis="y", color="0.9", lw=0.5); ax.set_axisbelow(True)
             if i == 0: ax.set_title(name.replace("\nmild to\nmoderate", "\nmild to moderate"), fontsize=6.8, pad=4, color="0.1")
@@ -62,8 +60,8 @@ def draw(rows, path, height, legend_y, D=MAIN):
     fig.savefig(path); fig.savefig(path.with_suffix(".png"), dpi=220); print("wrote", path.name)
 
 
-PCT = ("best", "above"); REF = {"above": 25.}
+PCT = ("best", "above"); REF = {"toxic": 30., "above": 25.}
 ROWS = [("correct", "Correct selection\n(% of trials)"), ("best", "At the target\n(% of participants)"), ("toxic", "Toxic selection\n(% of trials)"),
-        ("above", "Above the limit\n(% of participants)")]
+        ("above", "At pairs above the\nlimit (% of participants)")]
 draw(ROWS, H / "fig_size.pdf", 5.6, 1.0)
 draw([("loss", "Mean loss")], H / "fig_loss.pdf", 2.0, 1.0)

@@ -9,8 +9,9 @@
 | `tab_scores.tex` | Selection and allocation under the same safety rules, by score | `FORMAL_TABLE1`, `FORMAL_MORE`, `FORMAL_REP5K` |
 | `tab_pairs.tex` | Differences between cKG and each other design, with Monte Carlo SEs | `FORMAL_REP5K`, `FORMAL_MORE_DIFF`, `FORMAL_MJ2` |
 | `tab_rule.tex`, `tab_review.tex` | What the safety rules add to each score | `FORMAL_RULE`; `REVIEW2_A`, `REVIEW2_B` |
-| `tab_mech.tex` | Share of cohorts assigned to the pair the design would recommend | `FORMAL_MECH`, `FORMAL_MORE_MECH` |
-| `tab_h.tex`, `tab_m.tex` | cKG against the number of later patients H and the utility M | `FORMAL_H`; `FORMAL_MCURVE` |
+| `tab_mech.tex` | Allocation by score; trials that treated and recommended the target | `FORMAL_MECH`, `FORMAL_MORE_MECH`, `FORMAL_REACH` |
+| `tab_h.tex`, `tab_m.tex` | cKG against the number of later patients H and the utility M (values of `fig_m.pdf`) | `FORMAL_H`; `FORMAL_MCURVE` |
+| `tab_truth.tex`, `tab_open.tex` | The sleep apnea surfaces; the cutoffs, computed from their formula | the settings files; none |
 | `tab_extra.tex`, `tab_value.tex` | Efficacy shortfall and DLTs per trial; total gain of participants and later patients | `FORMAL_EXTRA`, `FORMAL_MORE_EXTRA`; `FORMAL_VALUE` |
 | `tab_appc.tex` | The other 17 Comb-BOIN12 scenarios | `FORMAL_APPC`, `FORMAL_APPC_MORE` |
 | `tab_appd.tex`, `tab_cbrule.tex` | Comb-BOIN12 with continuous efficacy; Comb-BOIN12 under two final rules | `FORMAL_APPD`; `FORMAL_CB12RULE`, `FORMAL_REP5K` |
@@ -20,6 +21,7 @@
 
 | Figure | Script | Result files |
 |---|---|---|
+| `fig_osa.pdf` | `fig_osa.py` | the settings files |
 | `fig_size.pdf`, `fig_loss.pdf` | `fig_size.py` | `FORMAL_SIZE`, `FORMAL_MORE` |
 | `fig_h.pdf` | `fig_h.py` | `FORMAL_H` |
 | `fig_m.pdf` | `fig_m.py` | `FORMAL_MCURVE` |
@@ -38,6 +40,8 @@ its own folder.
 | `FORMAL_REP5K`; `FORMAL_COH3` | `ana_rep5k_coh3.py A`; `ana_rep5k_coh3.py B` |
 | `FORMAL_EXTRA`; `FORMAL_OTHER`; `FORMAL_PAIRED` | `ana_extra.py`; `ana_other.py`; `ana_paired.py` |
 | `FORMAL_SIZE`, `FORMAL_SIZE_DIFF` | `ana_size.py` |
+| `FORMAL_REACH`, `FORMAL_REC_PAIRS`, `FORMAL_MISSES`, `FORMAL_SEVERE_PAIRS`, `FORMAL_SHARE` (numbers in the text) | `ana_trials.py` |
+| `FORMAL_H_VS`, `FORMAL_H_CEI`, `FORMAL_MCURVE_TS` (numbers in the text) | `ana_h_m.py` |
 | `FORMAL_VALUE`; `FORMAL_VALUE_SENS`; `FORMAL_VALUE_HELD` | `ana_value_paper.py`; `ana_value_sens.py`; `ana_value_held_paper.py` |
 | `FORMAL_SURFACES`, `FORMAL_SURFACES_ALL` | `ana_surfaces.py` (from the settings files) |
 | `REVIEW2_A`, `REVIEW2_B`, `REVIEW2_C` | `ana_review2.py` |

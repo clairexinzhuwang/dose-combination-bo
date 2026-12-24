@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Tables of the paper from the formal-run outputs (design_fix_20261220/FORMAL_*.csv, written by ana_formal.py and ana_mcurve.py). Each table is written
+"""Tables of the paper from the result files (design_fix_20261220/FORMAL_*.csv, written by ana_*.py). Each table is written
 as tab_<name>.tex; a table whose source file is missing is skipped with a message."""
-import csv, sys
+import csv, math, sys
 from pathlib import Path
 H = Path(__file__).resolve().parent; DF = H.parents[1] / "design_fix_20261220"
 NAME = {"CB12-S12": "$4\\times4$ grid, limit 30\\%", "CANCER": "Cancer", "CB12-S4": "$4\\times4$ grid, limit 35\\%", "OSA-severe": "Sleep apnea, severe", "OSA-mild": "Sleep apnea, mild to moderate"}
@@ -37,8 +37,8 @@ def table1():
 \label{tab:main}
 \begin{tabular}{@{}lcccc@{}}
 \toprule
- & Correct & Participants & Toxic & Participants\\
- & selection (\%) & at the target & selection (\%) & above the limit\\
+ & Correct & Participants & Toxic & Participants at\\
+ & selection (\%) & at the target & selection (\%) & pairs above limit\\
 \midrule
 """ + "\n".join(L) + r"""
 \bottomrule
@@ -189,17 +189,21 @@ $H$ & 0 & 30 & 100 & 300 & 1,000 & $\infty$\\
 """)
 
 def mech():
-    R = rd("FORMAL_MECH.csv"); Mo = rd("FORMAL_MORE_MECH.csv")
-    if R is None or Mo is None: return print("skip mech")
-    T = {(r["setting"], r["design"]): r for r in R + Mo}; S6 = ["cKG", "cEI", "thompson", "tMSE", "entropy", "greedyM"]; L = []
-    for key, lab, fmt in (("share_current_pick", "Share of cohorts assigned to the current recommendation (\\%)", lambda v: f"{float(v):.0f}"),
-                          ("participants_at_pick", "Participants at the pair finally recommended", f1)):
+    R = rd("FORMAL_MECH.csv"); Mo = rd("FORMAL_MORE_MECH.csv"); Q = rd("FORMAL_REACH.csv")
+    if None in (R, Mo, Q): return print("skip mech")
+    T = {(r["setting"], r["design"]): dict(r) for r in R + Mo}; f0 = lambda v: f"{float(v):.0f}"
+    for r in Q: T[(r["setting"], r["score"].replace("cKG-onlineNB-H100", "cKG"))].update(r)
+    S6 = ["cKG", "cEI", "thompson", "tMSE", "entropy", "greedyM"]; L = []
+    for key, lab, fmt in (("share_current_pick", "Share of cohorts assigned to the current recommendation (\\%)", f0),
+                          ("participants_at_pick", "Participants at the pair finally recommended", f1), ("reach", "Trials that treated the target (\\%)", f0),
+                          ("choose_if_reached", "Trials that recommended the target, among those that treated it (\\%)", f0),
+                          ("at_target_if_reached", "Participants at the target, in trials that treated it", f1)):
         L.append(f"\\multicolumn{{7}}{{@{{}}l}}{{\\textit{{{lab}}}}}\\\\")
-        for n in FIVE: L.append(f"\\quad {NAME[n]} & " + " & ".join(fmt(T[(n, d)][key]) for d in S6) + "\\\\")
+        for n in FIVE: L.append(f"\\quad {NAME[n]} & " + " & ".join(fmt(T[(n, d)][key]) if T[(n, d)][key] != "nan" else "--" for d in S6) + "\\\\")
     write("mech", r"""\begin{table}[t]
 \centering
 \small
-\caption{Allocation by score: share of cohorts after the starting cohorts, among those assigned when some pair would be recommended, that received that pair, and mean participants at the pair finally recommended (trials with a recommendation), over 1,000 trials of 60 participants per design and scenario.}
+\caption{Allocation by score: share of cohorts after the starting cohorts, among those assigned when some pair would be recommended, that received that pair, and mean participants at the pair finally recommended (trials with a recommendation), over 1,000 trials of 60 participants per design and scenario; and how often the target was treated and then recommended, over 5,000 trials (greedy allocation, 1,000).}
 \label{tab:mech}
 \begin{tabular}{@{}lcccccc@{}}
 \toprule
@@ -604,5 +608,71 @@ Pair (mg) & Treated & $\mu(d)$ & $P(d)$ & $\{\mu(d)-M\}P(d)$ & $\mathrm{KG}(d)$ 
 """)
 
 
+def truth():                                                                 # the two sleep apnea surfaces, from the settings
+    sys.path.insert(0, str(DF)); import run_fix as RF; L = []; Phi = lambda h: .5 * (1 + math.erf(float(h) / 2 ** .5))
+    X = {n: {tuple(q): (s["e"][k], 100 * Phi(s["h"][k]), s["above"][k], k == s["target"]) for k, q in enumerate(s["levels"])} for n, s in ((n, RF.SET[n][0]) for n in ("OSA-mild", "OSA-severe"))}
+    def cell(v):
+        if v is None: return "--"
+        c = f"{v[0]:.1f} ({v[1]:.0f})"; return (f"\\textbf{{{c}}}" if v[3] else c) + ("$^\\ddagger$" if v[2] else "")
+    for i, a in enumerate(("0", "2.5", "5", "7.5", "10")): L.append(f"{a} & " + " & ".join(cell(X[n].get((i, j))) for n in X for j in range(5)) + r" \\")
+    write("truth", r"""\begin{table}[t]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3.4pt}
+\caption{Sleep apnea surfaces of Willard et al., the values of Figure~1: mean reduction in the apnea--hypopnea index (events per hour) and, in parentheses, probability of a limiting event as we define it (\%).}
+\label{tab:example_truth}
+\begin{tabular}{@{}lrrrrrrrrrr@{}}
+\toprule
+ & \multicolumn{5}{c}{Mild to moderate disease} & \multicolumn{5}{c}{Severe disease} \\
+\cmidrule(lr){2-6}\cmidrule(l){7-11}
+Aroxybutynin & \multicolumn{5}{c}{Atomoxetine (mg)} & \multicolumn{5}{c}{Atomoxetine (mg)} \\
+(mg) & 0 & 25 & 50 & 75 & 100 & 0 & 25 & 50 & 75 & 100 \\
+\midrule
+""" + "\n".join(L) + r"""
+\bottomrule
+\end{tabular}
+
+\vspace{3pt}
+\begin{minipage}{0.98\linewidth}
+\scriptsize\raggedright
+\textit{Note.} Bold: target. $^\ddagger$: above the limit of 30\%. The event is our dichotomization of their adverse-event burden, above 8.3 (mild to moderate) or 14.0 (severe).
+\end{minipage}
+\end{table}
+""")
+
+
+def opening():                                                               # exact values from the opening formula of Appendix A; no trial records
+    from scipy.stats import norm; from scipy.integrate import quad; from scipy.optimize import brentq; L = []
+    def E(f): return quad(lambda z: f(z) * norm.pdf(z), -12, 12, limit=400, epsabs=1e-13, epsrel=1e-11)[0]
+    def sd(phi):                                                             # prior SD: mean and variance of a beta distribution with effective sample size one
+        def gap(v): m = E(lambda z: norm.cdf(norm.ppf(phi) + v * z)); return E(lambda z: norm.cdf(norm.ppf(phi) + v * z) ** 2) - m * m - m * (1 - m) / 2
+        return brentq(gap, .3, 5)
+    def P(n, phi, v, r, x=0):                                                # x DLTs among n participants at the starting level
+        w = lambda z: norm.sf(norm.ppf(phi) + v * z) ** (n - x) * norm.cdf(norm.ppf(phi) + v * z) ** x
+        return E(lambda z: w(z) * norm.cdf(-r * z / math.sqrt(1 - r * r))) / E(w)
+    dn = lambda x: f"{math.floor(x * 1000) / 1000:.3f}"
+    for phi in (.3, .2, .1):
+        v = sd(phi)
+        for q in (5, 4, 3):
+            u = 5 ** .5 * 3 / (q - 1); r = (1 + u + u * u / 3) * math.exp(-u)   # Matern 5/2, lengthscale 1/3, neighbouring levels
+            N = [next((str(n) for n in range(2, 1001, 2) if P(n, phi, v, r) >= c), "$>1{,}000$") for c in (.6, .7, .8)]
+            L.append(f"{f'{100 * phi:.0f}' + chr(92) + '%' if q == 5 else ''} & {q} & " + " & ".join(N) + f" & {dn(P(2, phi, v, r))} & {dn(P(6, phi, v, r, 1)) if phi > .1 else '--'} " + r"\\")
+        L.append("\\addlinespace[2pt]")
+    write("open", r"""\begin{table}[t]
+\centering
+\small
+\caption{Number of event-free participants at the starting level that opens the next level at a fixed cutoff $\tau$, and the probabilities $P_2$ and $P_6'$ that set the cutoff $\tau_0$, the smaller of the two.}
+\label{tab:open}
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+Limit $\phi$ & Levels per agent & $\tau=0.60$ & $\tau=0.70$ & $\tau=0.80$ & $P_2$ & $P_6'$ \\
+\midrule
+""" + "\n".join(L[:-1]) + r"""
+\bottomrule
+\end{tabular}
+\end{table}
+""")
+
+
 if __name__ == "__main__":
-    for f in (table1, scores, pairs, rule, hcurve, mech, appc, appd, mtab, extra, value, cbrule, other, review, corr, example): f()
+    for f in (table1, scores, pairs, rule, hcurve, mech, appc, appd, mtab, extra, value, cbrule, other, review, corr, example, truth, opening): f()
