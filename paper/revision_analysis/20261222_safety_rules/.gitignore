@@ -4,3 +4,9 @@ out_*/
 trial_records_*.tar.gz
 mj2019_code_20261221/
 paper/r23_formal_20261221/fig_*.png
+runs_20261224/final_rule/split_S12.csv
+runs_20261224/final_rule/split_main4.csv
+runs_20261224/final_rule/split_rest.csv
+runs_20261224/fairness/same_prior.csv
+tie_rule_20261223/rep200.csv.gz
+mainline_20261219/near_limit_20261219/cb12_nine.csv

@@ -1,0 +1,28 @@
+\begin{table}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{2.5pt}
+\caption{Correct selection (toxic selection) of cKG with a prior guess of the efficacy surface, in \% of trials.}
+\label{tab:guess}
+\begin{tabular}{@{}lccccccc@{}}
+\toprule
+ & \multicolumn{6}{c}{cKG, by guess of the efficacy surface} & \\
+\cmidrule(lr){2-7}
+ & None & Flat & True & \multicolumn{2}{c}{True, moved one level} & Other group & Comb-\\
+\cmidrule(lr){5-6}
+ & & & & up & down & & BOIN12\\
+\midrule
+Unimodal, limit 30\% & 48.7 (0.1) & 52.6 (0.3) & 64.4 (0.0) & 50.5 (0.6) & 40.2 (0.0) & -- & 71.8 (0.3)\\
+Cancer & 39.1 (5.1) & 37.6 (6.4) & 46.2 (5.9) & 41.6 (5.4) & 44.0 (5.1) & -- & 46.8 (7.4)\\
+Monotone, limit 35\% & 22.1 (2.4) & 23.4 (3.6) & 30.4 (2.8) & 14.0 (3.3) & 24.2 (2.9) & -- & 32.7 (15.6)\\
+Sleep apnea, severe & 24.4 (4.6) & 29.7 (6.4) & 31.0 (5.2) & 21.2 (5.5) & 32.2 (5.1) & 31.4 (5.8) & 34.0 (9.1)\\
+Sleep apnea, mild to moderate & 12.2 (8.2) & 14.5 (12.2) & 17.8 (9.7) & 13.1 (9.6) & 19.5 (9.8) & 18.5 (11.2) & 13.6 (49.4)\\
+\bottomrule
+\end{tabular}
+
+\vspace{3pt}
+\begin{minipage}{0.97\linewidth}
+\footnotesize\raggedright
+\textit{Note.} 5,000 trials of 60 participants. None: the proposed design. Flat: every pair at the response threshold. True: the true surface, also moved one level up or down in both drugs. Other group: the true surface of the other severity group. Comb-BOIN12: continuous efficacy, default prior. Monte Carlo SEs of the paired differences from no guess: 0.6 to 0.9 (correct) and at most 0.5 (toxic).
+\end{minipage}
+\end{table}

@@ -1,5 +1,9 @@
 # Changelog
 
+## Research record — 2026-12-26
+
+- Update the study under `paper/revision_analysis/20261222_safety_rules/` to the current manuscript: its tables and figures, and the scripts, results and trial records behind the additions (a prior guess of the efficacy surface; Comb-BOIN12 under other versions of its rules; one final rule for both designs; decisions before the target was treated). The trial records are the release download `safety-rules-study-20261226`.
+
 ## Research record — 2026-12-24
 
 - Update the tables and figures under `paper/revision_analysis/20261222_safety_rules/` to the current manuscript, and add the scripts and results for the numbers in its text. Simulated trials and earlier results are unchanged.

@@ -1,0 +1,7 @@
+setting,design,first_cohort_below,trials,never_treated,pct,se
+CB12-S12,cKG,dlt,946,640,67.6533,1.5209
+CB12-S12,cKG,none,4049,95,2.3463,0.2379
+CB12-S12,cKG,not treated,5,5,100.0,0.0
+CB12-S12,CB12-cont,dlt,829,70,8.4439,0.9657
+CB12-S12,CB12-cont,none,3751,58,1.5463,0.2015
+CB12-S12,CB12-cont,not treated,420,18,4.2857,0.9883

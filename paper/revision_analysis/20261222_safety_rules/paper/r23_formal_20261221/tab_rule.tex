@@ -2,13 +2,13 @@
 \centering
 \scriptsize
 \setlength{\tabcolsep}{2.6pt}
-\caption{What the three decisions add: each score under the three decisions minus the same score with one cutoff, paired by trial.}
+\caption{What the three safety rules add: each score under the three rules minus the same score with one cutoff, and the effect of the toxicity rule of the final recommendation alone.}
 \label{tab:rule}
 \begin{tabular}{@{}lccccc@{}}
 \toprule
- & Grid, limit 30\% & Cancer & Grid, limit 35\% & \multicolumn{2}{c}{Sleep apnea}\\
+ & Unimodal, & Cancer & Monotone, & \multicolumn{2}{c}{Sleep apnea}\\
 \cmidrule(l){5-6}
- & & & & Severe & Mild to moderate\\
+ & limit 30\% & & limit 35\% & Severe & Mild to moderate\\
 \midrule
 cKG, correct selection (\%) & $+$13.4 (1.3) & $+$12.9 (1.6) & $+$9.4 (1.2) & $+$4.1 (1.2) & $+$2.2 (1.0)\\
 cKG, participants at the target & $+$5.1 (0.4) & $+$3.5 (0.5) & $+$2.1 (0.3) & $+$1.1 (0.3) & $+$0.1 (0.2)\\
@@ -29,12 +29,18 @@ Entropy reduction, correct selection (\%) & $+$10.0 (1.9) & $+$9.1 (1.9) & $+$9.
 Entropy reduction, participants at the target & 0.0 (0.2) & $+$1.1 (0.2) & $+$1.2 (0.2) & $+$0.1 (0.1) & $+$0.3 (0.2)\\
 Entropy reduction, toxic selection (\%) & $+$0.6 (0.3) & $+$5.0 (1.1) & $+$4.7 (0.9) & $+$12.3 (1.4) & $+$15.0 (1.5)\\
 Entropy reduction, participants above the limit & $+$4.9 (0.2) & $+$5.4 (0.3) & $+$3.2 (0.2) & $+$4.2 (0.2) & $+$7.0 (0.2)\\
+\addlinespace[2pt]
+\multicolumn{6}{@{}l}{\textit{The toxicity rule of the final recommendation alone, on the same final data}}\\
+cKG, correct selection (\%) & $-$11.3 (0.6) & $+$5.1 (0.7) & $+$4.9 (0.6) & $+$7.6 (0.7) & $+$4.8 (0.5)\\
+cKG, toxic selection (\%) & $-$1.3 (0.2) & $-$25.4 (0.6) & $-$24.6 (0.6) & $-$33.7 (0.7) & $-$44.8 (0.7)\\
+Comb-BOIN12, correct selection (\%) & $-$2.3 (0.3) & $+$13.0 (0.6) & $+$7.0 (0.5) & $+$2.0 (0.4) & $+$5.7 (0.5)\\
+Comb-BOIN12, toxic selection (\%) & $-$0.3 (0.1) & $-$24.9 (0.6) & $-$21.3 (0.6) & $-$10.3 (0.5) & $-$26.9 (0.6)\\
 \bottomrule
 \end{tabular}
 
 \vspace{3pt}
 \begin{minipage}{0.92\linewidth}
 \scriptsize\raggedright
-\textit{Note.} Mean paired difference over 1,000 trials (SE); correct and toxic selection in percentage points. One cutoff: a pair is treated and recommended while $P(d)\ge\tau_0$, no pair is eliminated, the rule after a DLT closes untested pairs only, and every trial ends with a recommendation.
+\textit{Note.} Mean paired difference over 1,000 trials (SE); correct and toxic selection in percentage points. One cutoff: defined in the paragraph of that name. Last four rows: the trials of Table~2 (5,000), the recommendation with the rule minus the recommendation without it, which is the treated pair, eliminated or not, of largest $\mu(d)$ for cKG and of highest estimated utility for Comb-BOIN12 (continuous efficacy).
 \end{minipage}
 \end{table}

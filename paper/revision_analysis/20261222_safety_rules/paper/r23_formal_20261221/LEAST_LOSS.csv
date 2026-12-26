@@ -1,0 +1,15 @@
+setting,design,w_from,w_to
+CB12-S12,CB12 continuous,1.0,116.3
+CB12-S12,cKG,116.3,up
+CANCER,CB12 continuous,1.0,4.434
+CANCER,cKG,4.434,8.063
+CANCER,cEI,8.063,up
+CB12-S4,CB12 continuous,1.0,1.806
+CB12-S4,cKG,1.806,6.282
+CB12-S4,cEI,6.282,up
+OSA-severe,CB12 continuous,1.0,3.176
+OSA-severe,cKG,3.176,63.5
+OSA-severe,cEI,63.5,up
+OSA-mild,tMSE,1.0,1.234
+OSA-mild,cKG,1.234,2.615
+OSA-mild,cEI,2.615,up

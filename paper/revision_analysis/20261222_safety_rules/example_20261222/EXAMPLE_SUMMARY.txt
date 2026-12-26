@@ -1,7 +1,0 @@
-OSA-severe replicate 7: replay equals the stored record on ['alloc', 'selected', 'sel_fallback', 'assigned_by_score', 'events', 'given_up', 'given_up_seq', 'stopped']
-tau0 0.5975 tau1 0.3056 M 0.0000 H 100 | start pairs [0, 4] | target [12] dose (5.0, 75) e 13.21 pi 0.207
-participants 60 | DLTs 11 | at target 26 | above limit 6 | distinct pairs 12
-recommended 12 dose (5.0, 75) (target) | eliminated 4 (20@28 21@28 22@28 23@28)
-decisions by score 28 of 28; decisions recorded 28; chosen pair differs from the pair of largest first term in 14 decisions
-stored trials 5000: most frequent recommendation pair 12 (24.36%), second pair 11 (23.46%); first replicate recommending the target: 7; this replicate is that one: True; minimum KG among admissible pairs over all decisions -0.00376
-pairs treated (index: aroxybutynin mg, atomoxetine mg, n, DLTs, kind): 0: 0, 25, 2, 0, ok; 1: 0, 50, 2, 0, ok; 4: 2.5, 0, 4, 0, ok; 9: 5, 0, 6, 0, ok; 10: 5, 25, 2, 0, ok; 11: 5, 50, 2, 0, ok; 12: 5, 75, 26, 3, target; 13: 5, 100, 2, 2, above; 14: 7.5, 0, 4, 1, ok; 15: 7.5, 25, 2, 0, ok; 16: 7.5, 50, 4, 2, ok; 20: 10, 25, 4, 3, above

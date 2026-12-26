@@ -1,32 +1,32 @@
 \begin{table}[t]
 \centering
 \scriptsize
-\caption{Comb-BOIN12 under two final rules: the estimated maximum tolerated contour, used in this paper, and the narrower rule stated in its article.}
+\caption{Comb-BOIN12 under other versions of its rules.}
 \label{tab:cbrule}
-\begin{tabular}{@{}lccccc@{}}
+\begin{tabular}{@{}lccccccccc@{}}
 \toprule
- & & \multicolumn{2}{c}{Continuous efficacy} & \multicolumn{2}{c}{Binary response}\\
-\cmidrule(lr){3-4}\cmidrule(l){5-6}
- & cKG & Contour & Stated & Contour & Stated\\
+ & & \multicolumn{4}{c}{Continuous efficacy} & \multicolumn{4}{c}{Binary response}\\
+\cmidrule(lr){3-6}\cmidrule(l){7-10}
+ & cKG & Contour & Stated & Three & Swapped & Contour & Stated & Three & Swapped\\
 \midrule
-\multicolumn{6}{@{}l}{\textit{Correct selection (\%)}}\\
-\quad $4\times4$ grid, limit 30\% & 48.7 & 71.8 & 56.9 & 59.7 & 48.5\\
-\quad Cancer & 39.1 & 46.8 & 27.5 & 36.4 & 21.9\\
-\quad $4\times4$ grid, limit 35\% & 22.1 & 32.7 & 26.3 & 28.3 & 22.5\\
-\quad Sleep apnea, severe & 24.4 & 34.0 & 26.4 & 27.7 & 21.1\\
-\quad Sleep apnea, mild to moderate & 12.2 & 13.6 & 10.5 & 12.3 & 9.1\\
-\multicolumn{6}{@{}l}{\textit{Toxic selection (\%)}}\\
-\quad $4\times4$ grid, limit 30\% & 0.1 & 0.3 & 0.1 & 1.2 & 0.7\\
-\quad Cancer & 5.1 & 7.4 & 16.7 & 10.3 & 14.1\\
-\quad $4\times4$ grid, limit 35\% & 2.4 & 15.6 & 9.8 & 12.4 & 8.0\\
-\quad Sleep apnea, severe & 4.6 & 9.1 & 8.2 & 8.2 & 7.7\\
-\quad Sleep apnea, mild to moderate & 8.2 & 49.4 & 29.7 & 43.8 & 25.4\\
+\multicolumn{10}{@{}l}{\textit{Correct selection (\%)}}\\
+\quad Unimodal, limit 30\% & 48.7 & 71.8 & 56.9 & 73.1 & 73.6 & 59.7 & 48.5 & 60.0 & 61.7\\
+\quad Cancer & 39.1 & 46.8 & 27.5 & 50.3 & 46.8 & 36.4 & 21.9 & 39.1 & 36.4\\
+\quad Monotone, limit 35\% & 22.1 & 32.7 & 26.3 & 37.1 & 33.3 & 28.3 & 22.5 & 31.8 & 28.8\\
+\quad Sleep apnea, severe & 24.4 & 34.0 & 26.4 & 34.3 & 34.2 & 27.7 & 21.1 & 27.5 & 28.1\\
+\quad Sleep apnea, mild to moderate & 12.2 & 13.6 & 10.5 & 12.8 & 20.3 & 12.3 & 9.1 & 11.3 & 17.5\\
+\multicolumn{10}{@{}l}{\textit{Toxic selection (\%)}}\\
+\quad Unimodal, limit 30\% & 0.1 & 0.3 & 0.1 & 0.5 & 0.2 & 1.2 & 0.7 & 1.4 & 1.1\\
+\quad Cancer & 5.1 & 7.4 & 16.7 & 8.7 & 11.0 & 10.3 & 14.1 & 11.5 & 12.4\\
+\quad Monotone, limit 35\% & 2.4 & 15.6 & 9.8 & 18.5 & 14.5 & 12.4 & 8.0 & 14.4 & 11.7\\
+\quad Sleep apnea, severe & 4.6 & 9.1 & 8.2 & 9.0 & 8.2 & 8.2 & 7.7 & 8.5 & 7.3\\
+\quad Sleep apnea, mild to moderate & 8.2 & 49.4 & 29.7 & 54.7 & 38.9 & 43.8 & 25.4 & 48.6 & 34.4\\
 \bottomrule
 \end{tabular}
 
 \vspace{3pt}
-\begin{minipage}{0.92\linewidth}
+\begin{minipage}{0.95\linewidth}
 \scriptsize\raggedright
-\textit{Note.} 5,000 trials of 60 participants per design and scenario, in cohorts of two. The final rule changes only the recommendation, so the numbers of participants are those of Table~\ref{tab:main} under both rules. Stated: the recommended pair may not exceed the estimated maximum tolerated pair in either drug. Monte Carlo SEs of the differences from cKG, paired by trial: correct selection 0.6 to 1.0, toxic selection 0.1 to 0.8 points.
+\textit{Note.} 5,000 trials of 60 participants per design and scenario, in cohorts of two. Contour: the estimated maximum tolerated contour as final rule, used in this paper. Stated: the final rule stated in the article; the recommended pair may not exceed the estimated maximum tolerated pair in either drug. Three: contour, and a pair is eliminated only after at least three participants, as in cKG. Swapped: contour with the two drugs swapped. The final rule changes only the recommendation. The final response model is integrated with 4,096 points; with 65,536, the correct selection of the continuous version in cancer with the drugs swapped would be about 1 point lower, and every other entry would change by less than 0.4. Monte Carlo SEs of the differences from cKG, paired by trial: correct selection 0.6 to 1.0, toxic selection 0.1 to 0.8 points.
 \end{minipage}
 \end{table}

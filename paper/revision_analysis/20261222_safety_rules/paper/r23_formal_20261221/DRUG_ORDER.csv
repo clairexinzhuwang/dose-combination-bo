@@ -1,0 +1,4 @@
+setting,target_levels,trials,as_listed_correct,as_listed_toxic,as_listed_none,as_listed_best,as_listed_above,as_listed_drug2_first,exchanged_correct,exchanged_toxic,exchanged_none,exchanged_best,exchanged_above,exchanged_drug2_first,d_correct,d_toxic,d_none,d_best,d_above,d_drug2_first,se_correct,se_toxic,se_none,se_best,se_above,se_drug2_first
+CB12-S12,0 2,2000,49.95,0.2,0.0,20.595,1.861,100.0,47.9,0.1,0.0,18.753,1.84,0.0,-2.05,-0.1,0.0,-1.842,-0.021,-100.0,1.5005,0.1225,0.0,0.5462,0.079,0.0
+CANCER,2 1,2000,39.25,5.2,0.3,14.894,8.658,99.65,40.3,4.85,0.3,15.961,8.317,0.0,1.05,-0.35,0.0,1.067,-0.341,-99.65,1.445,0.6345,0.0,0.4392,0.2634,0.1321
+CB12-S4,1 2,2000,22.6,2.35,0.4,7.668,3.989,99.35,22.3,1.9,0.4,7.928,3.84,0.0,-0.3,-0.45,0.0,0.26,-0.149,-99.35,1.2291,0.4153,0.0,0.3708,0.1604,0.1797

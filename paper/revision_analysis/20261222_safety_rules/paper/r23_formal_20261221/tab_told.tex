@@ -1,0 +1,26 @@
+\begin{table}[t]
+\centering
+\scriptsize
+\caption{What each design is told before the trial.}
+\label{tab:told}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.17\linewidth}>{\raggedright\arraybackslash}p{0.27\linewidth}>{\raggedright\arraybackslash}p{0.25\linewidth}>{\raggedright\arraybackslash}p{0.22\linewidth}@{}}
+\toprule
+ & cKG & Comb-BOIN12 & Mozgunov and Jaki\\
+\midrule
+Limit $\phi$ and grid & Given & Given & Given\\
+Starting pairs & Given & Given & Follow from its priors\\
+Prior, DLT probability & Same at every pair: median $\phi$, worth one participant; neighboring pairs correlated & Same at every pair: uniform; pairs independent; used only to eliminate pairs & $0.10+0.04k$, worth one participant\\
+Prior, efficacy & No guess of the surface: the same mean at every pair, estimated from the trial; neighboring pairs correlated & Uniform for the response probability and the utility, the same at every pair and kept until the pair is tested; in the final response model, median 50\% at every pair, wider toward the corners of the grid & Mean $1.0+0.025k$ SDs above $M$, worth one participant\\
+Outcome SD & Estimated & Estimated (continuous efficacy) & True value\\
+Lowest efficacy of value & $M$: response rate of 20\% in the Comb-BOIN12 scenarios, no change from baseline in cancer and sleep apnea & Response rate of 20\% in every scenario & $M$\\
+Response threshold & None & Section~4.2 & None\\
+Trial size; later patients & 60; $H=100$ & Not used & Not used\\
+\bottomrule
+\end{tabular}
+
+\vspace{3pt}
+\begin{minipage}{0.95\linewidth}
+\scriptsize\raggedright
+\textit{Note.} $k$, number of levels above the lowest pair. The other four scores are told the same as cKG, except the trial size, $H$ and $M$. $M=0$ corresponds to a response rate of 14.5\% in cancer and 9.6\% in sleep apnea at the thresholds of Section~4.2. In the Comb-BOIN12 scenarios, $M$ is computed with the true outcome SD.
+\end{minipage}
+\end{table}

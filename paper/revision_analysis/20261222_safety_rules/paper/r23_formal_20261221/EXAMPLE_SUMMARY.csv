@@ -1,0 +1,2 @@
+replicate,pct_recommending_target,at_target,above_limit,dlts,mu_final,P_final,kg_values,kg_below_zero,kg_lowest,largest_shortfall_in_score,cohorts_with_smaller_margin,at_target_if_recommended,dlts_if_recommended,median_at_target,mean_at_target,trials_with_dlt_in_first_cohort_at_target,pct_treated_again,pct_recommended
+7,24.36,26,6,11,12.5705,0.97855,314,55,-0.00376,0.24818,3 7,27.3087,11.0008,2.0,8.746,1107,29.178,11.8338

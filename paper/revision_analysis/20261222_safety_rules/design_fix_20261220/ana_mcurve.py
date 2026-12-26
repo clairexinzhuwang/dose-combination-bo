@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """M curve: cKG-onlineNB-H100, fix85, five main scenarios, M = default + k sf for k in -2, -1, -0.5, 0, +0.5, +1, +2; and
 Appendix D: cKG (formal, 1,000 trials) against Comb-BOIN12 given the continuous efficacy values (out_cb12c, our version), all 22 scenarios.
-Measures as in ana_formal.py. Writes FORMAL_MCURVE.csv, FORMAL_MCURVE_VS.csv, FORMAL_APPD.csv; prints MCURVE.out."""
+Measures as in ana_formal.py. Writes FORMAL_MCURVE.csv, FORMAL_MCURVE_VS.csv, FORMAL_APPD.csv; prints MCURVE.out.
+usage: ana_mcurve.py [appd]; with appd, only FORMAL_APPD.csv is written."""
 import csv, glob, math, sys
 from pathlib import Path
 import numpy as np
@@ -39,7 +40,7 @@ if sys.argv[1:] != ["appd"]:
                              **{f"d_{M_[t]}": round(dm[t], 4) for t in range(4)}, **{f"dse_{M_[t]}": round(dse[t], 4) for t in range(4)}))
             pts.append((k, m[2], m[0], se[2], se[0])); print(f"  {n:11s} k={k:+.1f} n={len(A)} {m[0]:5.1f} ({se[0]:.1f}) / {m[1]:5.1f} / {m[2]:5.1f} ({se[2]:.1f}) / {m[3]:5.1f} | vs k=0: correct {dm[0]:+.1f} ({dse[0]:.1f}) toxic {dm[2]:+.1f} ({dse[2]:.1f})")
         Rk = {k: load(OUT / f"{n}__{CK}__{tau:.4f}__{v}__*.csv") for k, v in KV}
-        full = [k for k, v in KV if len(Rk[k]) >= 1000]                     # paired lowest-v-highest M and adjacent steps (for the Figure 2 wording)
+        full = [k for k, v in KV if len(Rk[k]) >= 1000]                     # paired lowest-v-highest M and adjacent steps
         def pdiff(ka, kb):
             ids = sorted(set(Rk[ka]) & set(Rk[kb])); D = np.array([meas(s, Rk[kb][i]) - meas(s, Rk[ka][i]) for i in ids]); dm, dse = ms(D)
             return dict(setting=n, k_from=ka, k_to=kb, trials=len(ids), **{f"d_{M_[t]}": round(dm[t], 4) for t in range(4)}, **{f"dse_{M_[t]}": round(dse[t], 4) for t in range(4)})

@@ -1,13 +1,13 @@
 \begin{table}[t]
 \centering
 \scriptsize
-\caption{cKG under a latent correlation $\rho$ between the efficacy and toxicity outcomes of a participant: the four measures of Table~\ref{tab:main} and how often the target was treated again after its first cohort.}
+\caption{cKG under a latent correlation $\rho$ between the efficacy and toxicity outcomes of a participant: the four measures of Table~2 and how often the target was treated again after its first cohort.}
 \label{tab:corr}
 \begin{tabular}{@{}lccccc@{}}
 \toprule
 Latent correlation $\rho$ & $-0.8$ & $-0.2$ & 0 & 0.2 & 0.8\\
 \midrule
-\multicolumn{6}{@{}l}{$4\times4$ grid, limit 30\%}\\
+\multicolumn{6}{@{}l}{Unimodal, limit 30\%}\\
 \quad Correct selection (\%) & 47.4 & 49.2 & 50.4 & 51.6 & 55.3$^{\ast}$\\
 \quad Participants at the target & 18.7$^{\ast}$ & 19.8$^{\ast}$ & 20.7 & 21.1 & 23.3$^{\ast}$\\
 \quad Toxic selection (\%) & 0.5 & 0.2 & 0.1 & 0.1 & 0.0\\
@@ -21,7 +21,7 @@ Latent correlation $\rho$ & $-0.8$ & $-0.2$ & 0 & 0.2 & 0.8\\
 \quad Participants above the limit & 9.1 & 8.4 & 8.4 & 8.4 & 7.4$^{\ast}$\\
 \quad Target treated again, first cohort with a DLT (\%) & 59 & 72 & 74 & 79 & 82\\
 \quad Target treated again, first cohort without a DLT (\%) & 90 & 84 & 82 & 80 & 81\\
-\multicolumn{6}{@{}l}{$4\times4$ grid, limit 35\%}\\
+\multicolumn{6}{@{}l}{Monotone, limit 35\%}\\
 \quad Correct selection (\%) & 17.3$^{\ast}$ & 21.9 & 23.0 & 24.2 & 29.8$^{\ast}$\\
 \quad Participants at the target & 6.2$^{\ast}$ & 7.6 & 7.6 & 8.0 & 10.0$^{\ast}$\\
 \quad Toxic selection (\%) & 2.4 & 2.0 & 2.2 & 2.4 & 3.1\\
@@ -48,6 +48,6 @@ Latent correlation $\rho$ & $-0.8$ & $-0.2$ & 0 & 0.2 & 0.8\\
 \vspace{3pt}
 \begin{minipage}{0.92\linewidth}
 \scriptsize\raggedright
-\textit{Note.} 1,000 trials of 60 participants per value. Each participant has a standard normal efficacy deviation $z_e$ and a latent DLT variable $\rho z_e+\sqrt{1-\rho^2}\,z_t$, with $z_t$ an independent standard normal variable, so both marginal distributions are those of $\rho=0$; at $\rho>0$, participants with a DLT have higher efficacy on average. The trials at each $\rho$ share $z_e$ and $z_t$ with those at $\rho=0$ (the first 1,000 trials of Table~\ref{tab:main}). $^{\ast}$Differs from $\rho=0$ by more than two paired SEs; paired SEs: correct selection 1.2 to 2.1, participants at the target 0.3 to 0.7, toxic selection 0.1 to 1.2, participants above the limit 0.1 to 0.4. Target treated again: among the trials whose first cohort at the target had a DLT (155 to 300 trials) or had none (221 to 599 trials), the percentage in which the target received another cohort; binomial SEs 2.1 to 3.8 and 0.9 to 2.2.
+\textit{Note.} 1,000 trials of 60 participants per value. Each participant has a standard normal efficacy deviation $z_e$ and a latent DLT variable $\rho z_e+\sqrt{1-\rho^2}\,z_t$, with $z_t$ an independent standard normal variable; at $\rho>0$, participants with a DLT have higher efficacy on average. The trials at each $\rho$ share $z_e$ and $z_t$ with those at $\rho=0$ (the first 1,000 trials of Table~2). $^{\ast}$Differs from $\rho=0$ by more than two paired SEs; paired SEs: correct selection 1.2 to 2.1, participants at the target 0.3 to 0.7, toxic selection 0.1 to 1.2, participants above the limit 0.1 to 0.4. Target treated again: among the trials whose first cohort at the target had a DLT (155 to 300 trials) or had none (221 to 599 trials), the percentage in which the target received another cohort; binomial SEs 2.1 to 3.8 and 0.9 to 2.2.
 \end{minipage}
 \end{table}

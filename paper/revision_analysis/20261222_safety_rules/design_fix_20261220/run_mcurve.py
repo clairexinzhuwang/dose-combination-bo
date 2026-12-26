@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""M curve for Figure 2. cKG-onlineNB-H100, fix85, five main scenarios, seeds 0-999, with
+"""M curve (Figure S1). cKG-onlineNB-H100, fix85, five main scenarios, seeds 0-999, with
 M = default + k x sf for k in -2, -0.5, +0.5, +2 (k = -1, 0, +1 are in out_formal from run_formal.py). Same trial code path as run_formal.py; output
 out_formal/ with variants fix85-Mk<k>sd. usage: run_mcurve.py test | NPROC."""
 import csv, os, sys, time

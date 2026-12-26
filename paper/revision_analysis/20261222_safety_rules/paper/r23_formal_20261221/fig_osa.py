@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""Figure 1: the two sleep apnea surfaces of Willard et al. as used in the simulations (the values of Table S1). Color and first number: mean fall in the
+"""Figure 1: the two sleep apnea surfaces of Willard et al. as used in the simulations. Color and first number: mean fall in the
 apnea-hypopnea index; second number: probability of a limiting event (%). Red line: the 30% limit; heavy frame: the target."""
 import os, sys
 from pathlib import Path
 sys.dont_write_bytecode = True; H = Path(__file__).resolve().parent; E = H.parents[1] / "design_fix_20261220"; os.chdir(E); sys.path.insert(0, str(E))
-sys.path.insert(0, str(H))
+sys.path.insert(0, str(H.parent / "r23_formal_20261221"))
 import fig_common as FC   # noqa: E402,F401
 import run_fix as RF   # noqa: E402
 from scipy.stats import norm   # noqa: E402

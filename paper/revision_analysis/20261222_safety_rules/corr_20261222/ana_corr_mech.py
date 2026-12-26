@@ -7,7 +7,8 @@ Split (exact, since a recommended pair has been treated): correct selection = c_
 whose first cohort at the target had a DLT / had none. FORMAL_CORR_SPLIT.csv gives the contrast rho = 0.8 minus -0.8 of correct, c_dlt, c_none and
 reach (paired by replicate: the trials share the standard normal draws) and of back and back0 (unpaired: different sets of trials).
 The DLTs of each cohort are recomputed from the seed and the allocation, as the engine draws them, and must add up to the stored count.
-Writes FORMAL_CORR_MECH.csv and FORMAL_CORR_SPLIT.csv."""
+Writes FORMAL_CORR_MECH.csv and FORMAL_CORR_SPLIT.csv.
+usage: ana_corr_mech.py [RHO,RHO,...] (default -0.8,-0.2,0,0.2,0.8)"""
 import csv, glob, math, sys
 from pathlib import Path
 import numpy as np

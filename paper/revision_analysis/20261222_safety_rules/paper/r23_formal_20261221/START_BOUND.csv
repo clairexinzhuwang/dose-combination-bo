@@ -1,0 +1,5 @@
+setting,outcome,trials,acted,pct
+OSA-severe,continuous,5000,0,0.0
+OSA-severe,binary,5000,0,0.0
+OSA-mild,continuous,5000,10,0.2
+OSA-mild,binary,5000,5,0.1

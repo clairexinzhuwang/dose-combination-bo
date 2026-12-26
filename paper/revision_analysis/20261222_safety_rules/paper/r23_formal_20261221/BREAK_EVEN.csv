@@ -1,0 +1,16 @@
+setting,other,d_correct,d_toxic,break_even,lo,hi
+CB12-S12,CB12 continuous,23.06,0.2,116.3,61.158,1120.025
+CB12-S12,CB12 binary,11.04,1.12,10.857,8.076,15.261
+CANCER,CB12 continuous,7.76,2.26,4.434,3.099,7.364
+CANCER,CB12 binary,-2.7,5.14,0.475,0.128,0.821
+CB12-S4,CB12 continuous,10.62,13.18,1.806,1.653,1.978
+CB12-S4,CB12 binary,6.24,10.02,1.623,1.443,1.816
+OSA-severe,CB12 continuous,9.66,4.44,3.176,2.606,4.017
+OSA-severe,CB12 binary,3.32,3.62,1.917,1.411,2.582
+OSA-mild,CB12 continuous,1.44,41.2,1.035,1.003,1.067
+OSA-mild,CB12 binary,0.18,35.58,1.005,0.969,1.042
+CB12-S12,"CB12 continuous, final rule of cKG",19.8,0.36,56.0,35.032,125.875
+CANCER,"CB12 continuous, final rule of cKG",4.36,7.02,1.621,1.331,1.948
+CB12-S4,"CB12 continuous, final rule of cKG",13.48,7.96,2.693,2.406,3.057
+OSA-severe,"CB12 continuous, final rule of cKG",8.26,0.28,30.5,8.0,inf
+OSA-mild,"CB12 continuous, final rule of cKG",7.78,22.84,1.341,1.271,1.415

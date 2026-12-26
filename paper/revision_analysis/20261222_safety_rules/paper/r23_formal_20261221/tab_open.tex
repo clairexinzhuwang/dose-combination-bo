@@ -1,11 +1,11 @@
 \begin{table}[t]
 \centering
 \small
-\caption{Number of event-free participants at the starting level that opens the next level at a fixed cutoff $\tau$, and the probabilities $P_2$ and $P_6'$ that set the cutoff $\tau_0$, the smaller of the two.}
+\caption{Number of participants without a DLT at the starting level that opens the next level at a fixed cutoff $\tau$, and the probabilities $P_2$ and $P_6'$ that set the cutoff $\tau_0$, just below the smaller of the two.}
 \label{tab:open}
 \begin{tabular}{@{}lcccccc@{}}
 \toprule
-Limit $\phi$ & Levels per agent & $\tau=0.60$ & $\tau=0.70$ & $\tau=0.80$ & $P_2$ & $P_6'$ \\
+Limit $\phi$ & Levels per drug & $\tau=0.60$ & $\tau=0.70$ & $\tau=0.80$ & $P_2$ & $P_6'$ \\
 \midrule
 30\% & 5 & 2 & 2 & 8 & 0.707 & 0.598 \\
  & 4 & 2 & 6 & 36 & 0.656 & 0.568 \\
@@ -20,4 +20,10 @@ Limit $\phi$ & Levels per agent & $\tau=0.60$ & $\tau=0.70$ & $\tau=0.80$ & $P_2
  & 3 & 12 & $>1{,}000$ & $>1{,}000$ & 0.557 & -- \\
 \bottomrule
 \end{tabular}
+
+\vspace{3pt}
+\begin{minipage}{0.92\linewidth}
+\scriptsize\raggedright
+\textit{Note.} Exact values of $n$ from~\eqref{eq:open} under the prior of Section~\ref{sec:methods} with each lengthscale at its prior mode of 1/3, rounded up to whole cohorts of two. Prior SD $v$: 1.572, 1.599 and 1.654 at limits of 30\%, 20\% and 10\%. Prior correlation $r$: 0.68, 0.52 and 0.28 with five, four and three levels. $P_2$ and $P_6'$ are rounded down. At a limit of 10\%, one DLT among six lies above the limit, and $\tau_0=P_2$. The simulated trials re-estimate the lengthscales. Levels are equally spaced on $[0,1]$.
+\end{minipage}
 \end{table}

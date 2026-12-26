@@ -8,7 +8,7 @@
  & Correct & Participants & Toxic & Participants\\
  & selection (\%) & at the target & selection (\%) & above the limit\\
 \midrule
-\multicolumn{5}{@{}l}{$4\times4$ grid, limit 30\%}\\
+\multicolumn{5}{@{}l}{Unimodal, limit 30\%}\\
 \quad cKG & 48.7 & 19.9 & 0.1 & 1.8\\
 \quad cEI & 47.1 & 20.0 & 0.1 & 0.6\\
 \quad Thompson sampling & 44.3 & 10.8 & 0.5 & 1.8\\
@@ -22,7 +22,7 @@
 \quad tMSE & 39.8 & 7.7 & 9.9 & 13.9\\
 \quad Entropy reduction & 38.8 & 7.3 & 9.1 & 13.2\\
 \quad Greedy (first term) & 31.6 & 10.8 & 3.3 & 6.3\\
-\multicolumn{5}{@{}l}{$4\times4$ grid, limit 35\%}\\
+\multicolumn{5}{@{}l}{Monotone, limit 35\%}\\
 \quad cKG & 22.1 & 7.6 & 2.4 & 3.8\\
 \quad cEI & 15.3 & 5.4 & 1.1 & 1.4\\
 \quad Thompson sampling & 16.8 & 3.4 & 3.8 & 1.9\\
@@ -49,6 +49,6 @@
 \vspace{3pt}
 \begin{minipage}{0.92\linewidth}
 \scriptsize\raggedright
-\textit{Note.} Means over 5,000 simulated trials per design and scenario; greedy allocation, 1,000. Correct and toxic selection: percentage of trials recommending the target and a pair above the limit. Participants: mean number receiving the target and a pair above the limit, of 60. cKG: score~\eqref{eq:score} with $H=100$ and $M$ at its default. Monte Carlo SEs: correct selection 0.4 to 0.7, participants at the target 0.0 to 0.3, toxic selection 0.0 to 0.6, participants above the limit 0.0 to 0.2; greedy allocation, 0.0 to 1.5, 0.0 to 0.5, 0.0 to 0.6 and 0.0 to 0.3. Differences and their SEs, paired by trial: Table~\ref{tab:pairs}.
+\textit{Note.} Means over 5,000 simulated trials per design and scenario; greedy allocation, 1,000. Measures as defined in the main text; cKG with $H=100$ and $M$ at its default. Monte Carlo SEs: correct selection 0.4 to 0.7, participants at the target 0.0 to 0.3, toxic selection 0.0 to 0.6, participants above the limit 0.0 to 0.2; greedy allocation, 0.0 to 1.5, 0.0 to 0.5, 0.0 to 0.6 and 0.0 to 0.3. Differences and their SEs, paired by trial: Table~\ref{tab:pairs}.
 \end{minipage}
 \end{table}

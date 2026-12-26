@@ -2,7 +2,7 @@
 \centering
 \scriptsize
 \setlength{\tabcolsep}{3.5pt}
-\caption{Where the effect of the safety rules comes from: one cutoff, the three decisions, the three decisions with a treated pair required to meet $\tau_0$, and the three decisions with at least six participants at the recommended pair.}
+\caption{Where the effect of the safety rules comes from: one cutoff, the three rules and two variants of the three rules.}
 \label{tab:review}
 \begin{tabular}{@{}lcccccccc@{}}
 \toprule
@@ -10,7 +10,7 @@
 \cmidrule(lr){2-5}\cmidrule(l){6-9}
  & One & Three & $\tau_1$ off & Six & One & Three & $\tau_1$ off & Six\\
 \midrule
-\multicolumn{9}{@{}l}{$4\times4$ grid, limit 30\%}\\
+\multicolumn{9}{@{}l}{Unimodal, limit 30\%}\\
 \quad cKG & 37.0 & 50.4 & 35.9 & 50.3 & 0.2 & 0.1 & 0.0 & 0.1\\
 \quad cEI & 35.7 & 47.8 & 34.4 & 47.8 & 0.1 & 0.0 & 0.1 & 0.0\\
 \quad tMSE & 33.7 & 47.6 & 32.5 & 30.7 & 0.9 & 1.2 & 0.9 & 5.7\\
@@ -20,7 +20,7 @@
 \quad cEI & 16.3 & 20.5 & 15.1 & 19.6 & 1.2 & 1.8 & 1.1 & 2.0\\
 \quad tMSE & 27.8 & 38.9 & 27.6 & 37.9 & 4.4 & 9.8 & 4.7 & 11.7\\
 \quad Entropy reduction & 28.2 & 37.3 & 27.0 & 35.9 & 5.1 & 10.1 & 5.1 & 13.3\\
-\multicolumn{9}{@{}l}{$4\times4$ grid, limit 35\%}\\
+\multicolumn{9}{@{}l}{Monotone, limit 35\%}\\
 \quad cKG & 13.6 & 23.0 & 13.7 & 22.7 & 1.3 & 2.2 & 0.8 & 2.0\\
 \quad cEI & 12.9 & 16.9 & 12.4 & 16.5 & 0.7 & 1.1 & 1.1 & 0.7\\
 \quad tMSE & 15.2 & 23.2 & 15.8 & 19.9 & 4.6 & 9.0 & 4.3 & 6.6\\
@@ -41,6 +41,6 @@
 \vspace{3pt}
 \begin{minipage}{0.92\linewidth}
 \scriptsize\raggedright
-\textit{Note.} One, one cutoff; Three, the three decisions (the first 1,000 trials of Table~\ref{tab:scores}); $\tau_1$ off, a treated pair needs $P(d)\ge\tau_0$, as an untested one; Six, the recommendation is restricted to pairs with at least six participants. 1,000 trials of 60 participants per cell, on the same random outcomes. Monte Carlo SEs 0.0 to 1.6 points. Mean number of participants above the limit: with $\tau_1$ off, $-0.22$ to $+0.08$ against one cutoff; with the three decisions, $-0.2$ to $+7.7$ against $\tau_1$ off.
+\textit{Note.} One, one cutoff; Three, the three rules (the first 1,000 trials of Table~\ref{tab:scores}); $\tau_1$ off, a treated pair needs $P(d)\ge\tau_0$, as an untested one; Six, the recommendation is restricted to pairs with at least six participants. 1,000 trials of 60 participants per cell, on the same random outcomes. Monte Carlo SEs 0.0 to 1.6 points. Mean number of participants above the limit: with $\tau_1$ off, $-0.22$ to $+0.08$ against one cutoff; with the three rules, $-0.2$ to $+7.7$ against $\tau_1$ off.
 \end{minipage}
 \end{table}

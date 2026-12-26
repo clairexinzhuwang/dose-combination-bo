@@ -1,32 +1,39 @@
 \begin{table}[t]
 \centering
-\small
-\setlength{\tabcolsep}{4pt}
-\caption{Efficacy shortfall of the recommended pair and DLTs per trial.}
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\caption{Efficacy shortfall and DLT probability of the recommended pairs, and DLTs per trial.}
 \label{tab:extra}
-\begin{tabular}{@{}lccccccc@{}}
+\begin{tabular}{@{}lcccccccc@{}}
 \toprule
- & cKG & cEI & Thompson & tMSE & Entropy & Greedy & Comb-\\
- & & & sampling & & reduction & (first term) & BOIN12\\
+ & cKG & cEI & Thompson & tMSE & Entropy & Greedy & \multicolumn{2}{c}{Comb-BOIN12}\\
+\cmidrule(l){8-9}
+ & & & sampling & & reduction & (first term) & Continuous & Binary\\
 \midrule
-\multicolumn{8}{@{}l}{\textit{Efficacy shortfall of the recommended pair}}\\
-\quad $4\times4$ grid, limit 30\% & 12.1 & 13.1 & 13.2 & 12.7 & 12.9 & 25.4 & 10.0\\
-\quad Cancer & 4.5 & 9.6 & 7.2 & 4.5 & 5.5 & 7.4 & 4.4\\
-\quad $4\times4$ grid, limit 35\% & 18.2 & 21.2 & 21.8 & 17.8 & 17.2 & 29.4 & 13.6\\
-\quad Sleep apnea, severe & 3.3 & 4.3 & 3.3 & 2.0 & 2.1 & 11.4 & 2.1\\
-\quad Sleep apnea, mild to moderate & 2.9 & 3.4 & 2.9 & 2.4 & 2.5 & 5.3 & 2.2\\
-\multicolumn{8}{@{}l}{\textit{DLTs per trial}}\\
-\quad $4\times4$ grid, limit 30\% & 8.7 & 8.0 & 7.8 & 13.2 & 12.8 & 4.4 & 10.1\\
-\quad Cancer & 9.5 & 7.8 & 8.0 & 11.3 & 11.1 & 9.0 & 10.6\\
-\quad $4\times4$ grid, limit 35\% & 13.4 & 12.1 & 11.1 & 14.9 & 14.6 & 9.3 & 14.0\\
-\quad Sleep apnea, severe & 9.8 & 8.3 & 8.0 & 13.9 & 13.1 & 2.2 & 9.6\\
-\quad Sleep apnea, mild to moderate & 11.4 & 9.5 & 9.4 & 15.4 & 14.7 & 3.6 & 13.1\\
+\multicolumn{9}{@{}l}{\textit{Efficacy shortfall of the recommended acceptable pairs}}\\
+\quad Unimodal, limit 30\% & 12.4 & 13.2 & 13.5 & 12.6 & 12.7 & 25.4 & 6.3 & 9.4\\
+\quad Cancer & 4.7 & 9.9 & 7.5 & 4.6 & 5.2 & 7.4 & 2.2 & 4.5\\
+\quad Monotone, limit 35\% & 18.8 & 21.6 & 21.9 & 17.4 & 17.3 & 29.4 & 11.4 & 13.5\\
+\quad Sleep apnea, severe & 3.4 & 4.3 & 3.3 & 2.1 & 2.0 & 11.4 & 1.7 & 2.2\\
+\quad Sleep apnea, mild to moderate & 3.0 & 3.4 & 2.9 & 2.4 & 2.4 & 5.3 & 1.8 & 2.2\\
+\multicolumn{9}{@{}l}{\textit{DLT probability of the recommended pairs above the limit (\%)}}\\
+\quad Unimodal, limit 30\% & 42.2 & 42.0 & 42.0 & 42.2 & 42.1 & -- & 42.0 & 42.0\\
+\quad Cancer & 38.6 & 38.6 & 38.6 & 38.6 & 38.6 & 38.6 & 38.6 & 38.6\\
+\quad Monotone, limit 35\% & 48.4 & 48.2 & 48.8 & 49.5 & 49.8 & 46.5 & 49.0 & 48.8\\
+\quad Sleep apnea, severe & 37.4 & 38.1 & 39.2 & 38.8 & 39.5 & 33.9 & 38.8 & 38.7\\
+\quad Sleep apnea, mild to moderate & 37.6 & 37.9 & 38.8 & 39.9 & 39.8 & 36.4 & 43.3 & 42.8\\
+\multicolumn{9}{@{}l}{\textit{DLTs per trial}}\\
+\quad Unimodal, limit 30\% & 8.8 & 8.0 & 7.8 & 13.2 & 12.8 & 4.4 & 10.6 & 10.3\\
+\quad Cancer & 9.7 & 8.0 & 8.2 & 11.4 & 11.2 & 9.0 & 10.7 & 10.7\\
+\quad Monotone, limit 35\% & 13.5 & 12.1 & 11.3 & 15.0 & 14.7 & 9.3 & 14.6 & 14.2\\
+\quad Sleep apnea, severe & 9.9 & 8.3 & 8.0 & 13.8 & 13.2 & 2.2 & 10.6 & 9.7\\
+\quad Sleep apnea, mild to moderate & 11.2 & 9.6 & 9.5 & 15.4 & 14.7 & 3.6 & 14.0 & 13.2\\
 \bottomrule
 \end{tabular}
 
 \vspace{3pt}
 \begin{minipage}{0.92\linewidth}
 \scriptsize\raggedright
-\textit{Note.} Shortfall: efficacy of the target minus that of the recommended pair, over trials that recommended an acceptable pair; response-rate percentage points on the grids, percentage points of tumor change in cancer and events per hour in sleep apnea. The first 1,000 trials of each design and scenario in Tables~\ref{tab:scores} and~\ref{tab:main}, each of 60 participants. Monte Carlo SEs: shortfall 0.0 to 0.4, DLTs 0.1.
+\textit{Note.} Means over the trials of Tables~\ref{tab:scores} and~2 (5,000 per design and scenario; greedy allocation, 1,000), each of 60 participants. Shortfall: efficacy of the target minus that of the recommended pair, over trials that recommended an acceptable pair (zero for the target itself); percentage points of tumor change in cancer, events per hour in sleep apnea and percentage points of response otherwise. In the unimodal scenario, the second block rests on at most 61 trials per design; outside cancer, greedy allocation recommended a pair above the limit in at most two trials (--: none). Monte Carlo SEs: shortfall 0.0 to 0.3, DLTs 0.0 to 0.1, DLT probability at most 0.4 points (greedy allocation, 1.5).
 \end{minipage}
 \end{table}

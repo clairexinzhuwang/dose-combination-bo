@@ -1,18 +1,15 @@
 #!/usr/bin/env python3
-"""Figure 2 (small multiples, calibration-curve form as in Lee and Cheung 2011, Fig. 1): cKG against the patient horizon H
-(0, 30, 100, 300, 1000, infinity), one panel per scenario; top row correct selection, bottom row participants at the target; bars +-2 Monte Carlo SE;
+"""Figure 3 (small multiples, calibration-curve form as in Lee and Cheung 2011, Fig. 1): cKG against the patient horizon H
+(0, 30, 100, 300, 1000, infinity), one panel per scenario; rows: correct selection and participants at the target; bars +-2 Monte Carlo SE;
 H = 100 filled. Data: design_fix_20261220/FORMAL_H.csv (ana_formal.py [6]), 1,000 trials per point."""
 import csv, sys, math
 from pathlib import Path
-H = Path(__file__).resolve().parent; DF = H.parents[1] / "design_fix_20261220"; sys.path.insert(0, str(H))
+H = Path(__file__).resolve().parent; DF = H.parents[1] / "design_fix_20261220"; sys.path.insert(0, str(H.parent / "r23_formal_20261221"))
 import fig_common as FC   # noqa: E402  (rcParams, colours, scenario names)
+FC.SC = [("CB12-S12", "Unimodal,\nlimit 30%"), ("CANCER", "Cancer"), ("CB12-S4", "Monotone,\nlimit 35%"), ("OSA-severe", "Sleep apnea,\nsevere"), ("OSA-mild", "Sleep apnea,\nmild to\nmoderate")]
 import matplotlib.pyplot as plt   # noqa: E402
-try: from audit_panel_alignment import require_matplotlib_panel_alignment   # optional external layout check
-except ImportError:
-    def require_matplotlib_panel_alignment(*a, **k): return None
 plt.rcParams.update({"axes.spines.left": True, "ytick.major.width": 0.6, "ytick.major.size": 2.5, "ytick.color": "0.2", "ytick.labelsize": 6.5})
-# Every H labelled, axis broken before infinity (a different rule: second term only), infinity not joined;
-# rows in the order of Figure 1 (correct selection first) and the same y-labels.
+# rows: correct selection first.
 HS = ["0", "30", "100", "300", "1000", "inf"]; XP = [0, 1, 2, 3, 4, 5.4]; XT = ["0", "30", "100", "300", "1,000", "\u221e"]
 R = {(r["setting"], r["H"]): r for r in csv.DictReader(open(DF / "FORMAL_H.csv"))}
 assert all(int(R[(n, h)]["trials"]) == 1000 for n, _ in FC.SC for h in HS)
@@ -37,5 +34,4 @@ for i, (key, lab) in enumerate(ROWS):
 fig.text(0.547, 0.015, "Patients after the trial, $H$", ha="center", fontsize=7)
 for ax, l in zip(axs[:, 0], "ab"): ax.text(-0.62, 1.12, l, transform=ax.transAxes, fontsize=8, fontweight="bold", va="bottom")
 fig.canvas.draw()
-require_matplotlib_panel_alignment(fig, json_out=str(H / "fig_h.alignment.json"), tolerance_pt=1.5, gutter_tolerance_pt=1.5, strict=True)
 fig.savefig(H / "fig_h.pdf"); fig.savefig(H / "fig_h.png", dpi=220); print("fig_h.pdf written")

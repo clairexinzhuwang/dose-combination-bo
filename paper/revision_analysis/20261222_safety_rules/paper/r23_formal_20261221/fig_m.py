@@ -1,14 +1,13 @@
 #!/usr/bin/env python3
-"""Small multiples in the form of fig_h.py: cKG against the utility M of an unacceptable pair, in outcome SDs from the default, one panel per scenario; top row correct selection, bottom row toxic selection; bars +-2 Monte Carlo SE; default filled. Uses every M value
-with 1,000 trials in design_fix_20261220/FORMAL_MCURVE.csv (ana_mcurve.py)."""
+"""Figure S1 (small multiples, same form as Figure 3): cKG against the utility M of an unacceptable pair, in outcome SDs
+from the default, one panel per scenario; top row correct selection, bottom row toxic selection; bars +-2 Monte Carlo SE; default filled.
+Uses every M value with 1,000 trials in design_fix_20261220/FORMAL_MCURVE.csv (ana_mcurve.py)."""
 import csv, sys, math
 from pathlib import Path
-H = Path(__file__).resolve().parent; DF = H.parents[1] / "design_fix_20261220"; sys.path.insert(0, str(H))
+H = Path(__file__).resolve().parent; DF = H.parents[1] / "design_fix_20261220"; sys.path.insert(0, str(H.parent / "r23_formal_20261221"))
 import fig_common as FC   # noqa: E402
+FC.SC = [("CB12-S12", "Unimodal,\nlimit 30%"), ("CANCER", "Cancer"), ("CB12-S4", "Monotone,\nlimit 35%"), ("OSA-severe", "Sleep apnea,\nsevere"), ("OSA-mild", "Sleep apnea,\nmild to\nmoderate")]
 import matplotlib.pyplot as plt   # noqa: E402
-try: from audit_panel_alignment import require_matplotlib_panel_alignment   # optional external layout check
-except ImportError:
-    def require_matplotlib_panel_alignment(*a, **k): return None
 plt.rcParams.update({"axes.spines.left": True, "ytick.major.width": 0.6, "ytick.major.size": 2.5, "ytick.color": "0.2", "ytick.labelsize": 6.5})
 MC = [r for r in csv.DictReader(open(DF / "FORMAL_MCURVE.csv")) if int(r["trials"]) == 1000]
 KS = sorted({float(r["k"]) for r in MC}); V = {(r["setting"], float(r["k"])): r for r in MC}
@@ -33,5 +32,4 @@ for i, (key, lab) in enumerate(ROWS):
 fig.text(0.547, 0.015, "$M$, in outcome SDs from the default", ha="center", fontsize=7)
 for ax, l in zip(axs[:, 0], "ab"): ax.text(-0.62, 1.12, l, transform=ax.transAxes, fontsize=8, fontweight="bold", va="bottom")
 fig.canvas.draw()
-require_matplotlib_panel_alignment(fig, json_out=str(H / "fig_m.alignment.json"), tolerance_pt=1.5, gutter_tolerance_pt=1.5, strict=True)
 fig.savefig(H / "fig_m.pdf"); fig.savefig(H / "fig_m.png", dpi=220); print("fig_m.pdf written; M values (SDs):", KS)

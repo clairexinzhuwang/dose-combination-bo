@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Speed-up helper for run_mcurve.py: the same blocks, same trial code (run_mcurve.trial), taken in REVERSE order on
 extra cores while run_mcurve.py works forward. A block whose file exists is skipped; the helper stops after it meets the forward run (three held blocks in a row).
-Temporary files use the suffix .rpart so the two runs never write the same temporary file; seeds are fixed, so a block done by both is identical."""
+Temporary files use the suffix .rpart so the two runs never write the same temporary file; seeds are fixed, so a block done by both is identical.
+usage: run_mcurve_rev.py NPROC"""
 import csv, os, sys, time
 from pathlib import Path
 H = Path(__file__).resolve().parent; sys.path.insert(0, str(H))
