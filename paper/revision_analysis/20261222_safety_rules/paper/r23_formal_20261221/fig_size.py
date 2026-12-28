@@ -1,62 +1,56 @@
 #!/usr/bin/env python3
-"""Figure 2: rows = correct selection, participants at the target, toxic selection, participants above the limit; columns = the
-five scenarios; x = 20 to 60 participants; one line per design. Values from design_fix_20261220/FORMAL_SIZE.csv (ana_size.py) and FORMAL_MORE.csv
-(ana_more.py); same style as fig_h.py and fig_m.py (fig_common.py). Rows b and d in % of participants; dashed reference lines in rows c and d at 25% and 30%
-(sources in the comment at the lines)."""
-import csv, sys
+"""Figure 2: operating characteristics with 20 to 60 participants. Five acquisition functions: FORMAL_SIZE.csv and FORMAL_MORE.csv; Comb-BOIN12 with
+continuous efficacy: SIZE_CB12C.csv. 1,000 trials per point."""
+import csv
 from pathlib import Path
-H = Path(__file__).resolve().parent; DF = H.parents[1] / "design_fix_20261220"; sys.path.insert(0, str(H.parent / "r23_formal_20261221"))
-import fig_common as FC   # noqa: E402
-FC.SC = [("CB12-S12", "Unimodal,\nlimit 30%"), ("CANCER", "Cancer"), ("CB12-S4", "Monotone,\nlimit 35%"), ("OSA-severe", "Sleep apnea,\nsevere"), ("OSA-mild", "Sleep apnea,\nmild to\nmoderate")]
-import matplotlib.pyplot as plt   # noqa: E402
-from matplotlib.lines import Line2D   # noqa: E402
-plt.rcParams.update({"axes.spines.left": True, "ytick.major.width": 0.6, "ytick.major.size": 2.5, "ytick.color": "0.2", "ytick.labelsize": 6.5})
-R = [r for r in csv.DictReader(open(DF / "FORMAL_SIZE.csv")) if int(r["trials"]) == 1000]
-R += list(csv.DictReader(open(DF / "FORMAL_MORE.csv"))) if (DF / "FORMAL_MORE.csv").exists() else []   # greedy and Thompson sampling (ana_more.py)
+import matplotlib as mpl
+mpl.use("agg")
+import matplotlib.pyplot as plt
+from matplotlib.lines import Line2D
+H = Path(__file__).resolve().parent; DF = H.parents[1] / "design_fix_20261220"
+mpl.rcParams.update({"font.family": "sans-serif", "font.sans-serif": ["Arial"], "pdf.fonttype": 42, "font.size": 7.5, "axes.linewidth": 0.6, "axes.edgecolor": "0.3",
+                     "axes.spines.right": False, "axes.spines.top": False, "xtick.major.width": 0.6, "ytick.major.width": 0.6, "xtick.major.size": 2.5, "ytick.major.size": 2.5,
+                     "xtick.color": "0.2", "ytick.color": "0.2", "xtick.labelsize": 7, "ytick.labelsize": 7})
+R = [r for r in csv.DictReader(open(DF / "FORMAL_SIZE.csv")) if int(r["trials"]) == 1000] + list(csv.DictReader(open(DF / "FORMAL_MORE.csv")))
 V = {(r["setting"], r["design"], int(r["N"])): r for r in R}
+for r in csv.DictReader(open(H / "SIZE_CB12C.csv")):
+    if r["version"] == "continuous" and r["rule"] == "contour": V[(r["setting"], "CB12C", int(r["N"]))] = {k: r["cb_" + k] for k in ("correct", "best", "toxic", "above")}
 NS = (20, 30, 40, 50, 60)
-# Okabe-Ito hues; cKG keeps the blue of the other figures. Markers carry identity too (print, colour vision).
-# cKG and the four published scores; Okabe-Ito hues, distinct shapes.
-MAIN = [("cKG", "cKG", FC.HI, "o", 1.4, 3.6), ("cEI", "cEI", "#E69F00", "s", 0.9, 3.0), ("thompson", "Thompson sampling", "#CC79A7", "D", 0.9, 2.8),
-        ("tMSE", "tMSE", "#D55E00", "^", 0.9, 3.4), ("entropy", "Entropy reduction", "#56B4E9", "v", 0.9, 3.4)]
-D = MAIN
-LS = {"cKG": "-", "cEI": (0, (5, 1.6)), "thompson": (0, (1.2, 1.2)), "tMSE": (0, (6, 1.4, 1.2, 1.4)), "entropy": (0, (2.6, 1.2))}   # line styles as well as markers, for printing in gray
-
-
-def nice(v):
-    for s in (0.5, 1, 2, 5, 10, 20, 25, 50):
-        if v / s <= 4: return s, s * max(1, -(-v // s))
-
-
-def draw(rows, path, height, legend_y, D=MAIN):
-    fig, axs = plt.subplots(len(rows), 5, figsize=(6.5, height), squeeze=False)
-    fig.subplots_adjust(left=0.105, right=0.99, top=1 - 0.62 / height, bottom=0.42 / height, wspace=0.42, hspace=0.36)
-    for i, (key, lab) in enumerate(rows):
-        for j, (n, name) in enumerate(FC.SC):
-            ax = axs[i, j]; top = 0
-            for d, dl, c, m, lw, ms in D:
-                pts = [(N, float(V[(n, d, N)][key]) * (100. / N if key in PCT else 1.)) for N in NS if (n, d, N) in V]
-                if not pts: continue
-                x, y = zip(*pts); top = max(top, max(y))
-                ax.plot(x, y, color=c, lw=lw, ls=LS[d], marker=m, ms=ms, mfc=c if d == "cKG" else "white", mec=c, mew=0.8, zorder=4 if d == "cKG" else 3)
-            ref = REF.get(key)   # both levels in every scenario; rows c and d on one scale so that the lines compare
-            if ref: assert top < 40; ax.set_ylim(0, 40); ax.set_yticks([0, 10, 20, 30, 40]); ax.axhline(ref, color="0.35", lw=0.7, ls=(0, (3, 2)), zorder=2)
-            else: st, tp = nice(top * 1.08 if top > 0 else 1); ax.set_ylim(0, tp); ax.set_yticks([st * q for q in range(int(round(tp / st)) + 1)])
-            if ref and j == 0: ax.text(17, ref + 0.8, f"{ref:.0f}% reference", fontsize=5.6, color="0.3", va="bottom", ha="left")
-            ax.set_xlim(16, 64); ax.set_xticks(NS); ax.set_xticklabels([str(N) for N in NS], fontsize=6)
-            ax.grid(axis="y", color="0.9", lw=0.5); ax.set_axisbelow(True)
-            if i == 0: ax.set_title(name.replace("\nmild to\nmoderate", "\nmild to moderate"), fontsize=6.8, pad=4, color="0.1")
-        axs[i, 0].set_ylabel(lab, labelpad=3)
-    fig.text(0.547, 0.1 / height, "Participants in the trial", ha="center", fontsize=7)
-    if len(rows) > 1:
-        for ax, l in zip(axs[:, 0], "abcd"): ax.text(-0.62, 1.1, l, transform=ax.transAxes, fontsize=8, fontweight="bold", va="bottom")
-    h = [Line2D([], [], color=c, lw=lw, ls=LS[d], marker=m, ms=ms, mfc=c if d == "cKG" else "white", mec=c, mew=0.8) for d, dl, c, m, lw, ms in D]
-    fig.legend(h, [dl for _, dl, *_ in D], loc="upper center", ncol=len(D), bbox_to_anchor=(0.547, legend_y), fontsize=6.6, frameon=False, handlelength=2.6, columnspacing=1.4)
-    fig.canvas.draw()
-    fig.savefig(path); fig.savefig(path.with_suffix(".png"), dpi=220); print("wrote", path.name)
-
-
-PCT = ("best", "above"); REF = {"toxic": 30., "above": 25.}   # 30%: Willard et al. 2026 (upper end of the 20-30% range "in practice"; tolerance of their sleep apnea example); 25%: Babb 1998, Shi and Yin 2013
-ROWS = [("correct", "Correct selection\n(% of trials)"), ("best", "At the target\n(% of participants)"), ("toxic", "Toxic selection\n(% of trials)"),
-        ("above", "At pairs above the\nlimit (% of participants)")]
-draw(ROWS, H / "fig_size.pdf", 5.6, 1.0)
+SC = [("CB12-S12", "Cancer 1", ""), ("CANCER", "Cancer 2", ""), ("CB12-S4", "Cancer 3", ""), ("OSA-severe", "Sleep apnea,\nsevere", ""), ("OSA-mild", "Sleep apnea,\nmild to moderate", "")]
+D = [("cKG", "cKG", "#1F5FA8", "o", 1.5, 3.7, "-"), ("cEI", "cEI", "#2A8C6A", "s", 0.9, 3.1, (0, (5, 1.6))), ("thompson", "Thompson sampling", "#7A5BA6", "D", 0.9, 2.8, (0, (1.2, 1.2))),
+     ("tMSE", "tMSE", "#C4500A", "^", 0.9, 3.5, (0, (6, 1.4, 1.2, 1.4))), ("entropy", "Entropy reduction", "#C99A2E", "v", 0.9, 3.5, (0, (2.6, 1.2))),
+     ("CB12C", "Comb-BOIN12", "0.1", "x", 1.3, 3.6, "-")]
+ROWS = [("correct", "Correct selection\n(% of trials)", 80, 20, None), ("best", "At the target\n(% of participants)", 40, 10, None),
+        ("toxic", "Toxic selection\n(% of trials)", 60, 20, 30.), ("above", "Above the limit\n(% of participants)", 40, 10, 25.)]
+W, HT = 6.5, 6.25; fig = plt.figure(figsize=(W, HT)); L, RT, GX = 0.70, 6.44, 0.13; pw = (RT - L - 4 * GX) / 5; ph = 0.95
+bot = [3.78, 2.71, 1.45, 0.38]; ax = {}
+for i, (key, lab, top, st, ref) in enumerate(ROWS):
+    for j, (n, name, adv) in enumerate(SC):
+        a = fig.add_axes([(L + j * (pw + GX)) / W, bot[i] / HT, pw / W, ph / HT]); ax[i, j] = a
+        for d, dl, c, m, lw, ms, ls in D:
+            y = [float(V[(n, d, N)][key]) * (100. / N if key in ("best", "above") else 1.) for N in NS]; assert max(y) < top
+            a.plot(NS, y, color=c, lw=lw, ls=ls, marker=m, ms=ms, mfc=c if d == "cKG" else "white", mec=c, mew=0.9 if d != "CB12C" else 1.1, zorder={"cKG": 5, "CB12C": 4}.get(d, 3), clip_on=False)
+        a.set_ylim(0, top); a.set_yticks(range(0, top + 1, st)); a.set_xlim(16, 64); a.set_xticks(NS); a.grid(axis="y", color="0.9", lw=0.5); a.set_axisbelow(True)
+        if ref: a.axhline(ref, color="0.35", lw=0.7, ls=(0, (3, 2)), zorder=2)
+        if ref and j == 0: a.text(17, ref + (1.5 if top == 60 else 1), f"{ref:.0f}% of " + ("trials" if key == "toxic" else "participants"), fontsize=6.2, color="0.3", va="bottom")
+        if j: a.set_yticklabels([])
+        if i < 3: a.set_xticklabels([])
+        if i == 0:
+            a.text(0.5, 1.45, name, transform=a.transAxes, ha="center", va="center", fontsize=7.8, color="0.1", linespacing=1.05)
+            a.text(0.5, 1.70, adv, transform=a.transAxes, ha="center", va="center", fontsize=7.8, color="0.1", fontweight="bold")
+    ax[i, 0].text(-0.42, 0.5, lab, transform=ax[i, 0].transAxes, rotation=90, ha="center", va="center", fontsize=7.4, color="0.1", linespacing=1.1)
+    ax[i, 0].text(-0.60, 1.08, "abcd"[i], transform=ax[i, 0].transAxes, fontsize=9, fontweight="bold", va="center")
+x, y = (lambda v: v / W), (lambda v: v / HT); hd = dict(fontsize=7.8, fontweight="bold", color="0.1", va="center")
+c0 = lambda j: L + j * (pw + GX)
+for p, q, s in ((c0(0), c0(0) + pw, "Most effective combination\nwithin the toxicity limit"), (c0(1), RT, "Most effective combination\nabove the toxicity limit")):
+    fig.text(x((p + q) / 2), y(bot[0] + ph + 0.77), s, fontsize=7.8, fontweight="bold", color="0.1", ha="center", va="center", linespacing=1.15)
+    fig.add_artist(Line2D([x(p), x(q)], [y(bot[0] + ph + 0.615)] * 2, color="0.35", lw=0.8))
+fig.text(x(L), y(bot[0] + ph + 0.13), "Target combination (higher is better)", **hd); fig.text(x(L), y(bot[2] + ph + 0.13), "Combinations above the limit (lower is better)", **hd)
+fig.text(x((L + RT) / 2), y(0.09), "Participants in the trial", ha="center", va="center", fontsize=7.8)
+h = [Line2D([], [], color=c, lw=lw, ls=ls, marker=m, ms=ms, mfc=c if d == "cKG" else "white", mec=c, mew=0.9) for d, dl, c, m, lw, ms, ls in D]
+g1, g2 = L + 4.02, L + 4.36
+fig.text(x((L + g1) / 2), y(HT - 0.09), "Bayesian optimization, by acquisition function", ha="center", **hd); fig.text(x((g2 + RT) / 2), y(HT - 0.09), "Model-assisted design", ha="center", **hd)
+for p, q in ((L, g1), (g2, RT)): fig.add_artist(Line2D([x(p), x(q)], [y(HT - 0.20)] * 2, color="0.35", lw=0.8))
+fig.legend(h[:5], [q[1] for q in D[:5]], loc="center", ncol=5, bbox_to_anchor=(x((L + g1) / 2), y(HT - 0.34)), fontsize=7.2, frameon=False, handlelength=2.3, columnspacing=0.9, borderpad=0, handletextpad=0.45)
+fig.legend(h[5:], [D[5][1]], loc="center", bbox_to_anchor=(x((g2 + RT) / 2), y(HT - 0.34)), fontsize=7.2, frameon=False, handlelength=2.3, borderpad=0, handletextpad=0.45)
+fig.savefig(H / "fig_size.pdf"); print("ok")

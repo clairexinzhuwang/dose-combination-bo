@@ -2,31 +2,27 @@
 \centering
 \scriptsize
 \setlength{\tabcolsep}{2.6pt}
-\caption{What the three safety rules add: each score under the three rules minus the same score with one cutoff, and the effect of the toxicity rule of the final recommendation alone.}
+\caption{Effect of the three safety rules: each Bayesian optimization design under the three rules minus the same design with one cutoff, and the effect of the toxicity rule of the final recommendation alone.}
 \label{tab:rule}
 \begin{tabular}{@{}lccccc@{}}
 \toprule
- & Unimodal, & Cancer & Monotone, & \multicolumn{2}{c}{Sleep apnea}\\
+ & Cancer 1 & Cancer 2 & Cancer 3 & \multicolumn{2}{c}{Sleep apnea}\\
 \cmidrule(l){5-6}
- & limit 30\% & & limit 35\% & Severe & Mild to moderate\\
+ & & & & Severe & Mild to moderate\\
 \midrule
 cKG, correct selection (\%) & $+$13.4 (1.3) & $+$12.9 (1.6) & $+$9.4 (1.2) & $+$4.1 (1.2) & $+$2.2 (1.0)\\
-cKG, participants at the target & $+$5.1 (0.4) & $+$3.5 (0.5) & $+$2.1 (0.3) & $+$1.1 (0.3) & $+$0.1 (0.2)\\
 cKG, toxic selection (\%) & $-$0.1 (0.2) & $+$2.3 (0.7) & $+$0.9 (0.6) & $+$1.4 (0.5) & $+$2.2 (0.8)\\
 cKG, participants above the limit & $-$0.1 (0.1) & $+$2.5 (0.2) & $+$1.2 (0.1) & $+$0.5 (0.1) & $+$1.8 (0.2)\\
 \addlinespace[2pt]
 cEI, correct selection (\%) & $+$12.1 (1.3) & $+$4.2 (1.2) & $+$4.0 (1.2) & $+$5.0 (1.3) & $+$1.8 (1.0)\\
-cEI, participants at the target & $+$4.5 (0.4) & $+$0.9 (0.3) & $+$0.8 (0.3) & $+$1.0 (0.3) & $+$0.2 (0.2)\\
 cEI, toxic selection (\%) & $-$0.1 (0.1) & $+$0.6 (0.4) & $+$0.4 (0.4) & $+$1.9 (0.7) & $+$1.2 (0.8)\\
 cEI, participants above the limit & $-$0.2 (0.1) & $+$0.3 (0.1) & $+$0.2 (0.1) & $+$1.0 (0.2) & $+$0.9 (0.2)\\
 \addlinespace[2pt]
 tMSE, correct selection (\%) & $+$13.9 (1.9) & $+$11.1 (1.8) & $+$8.0 (1.5) & $+$5.1 (1.8) & $+$2.1 (1.5)\\
-tMSE, participants at the target & $+$0.5 (0.2) & $+$1.5 (0.3) & $+$1.3 (0.2) & 0.0 (0.1) & $+$0.7 (0.2)\\
 tMSE, toxic selection (\%) & $+$0.3 (0.4) & $+$5.4 (1.0) & $+$4.4 (1.0) & $+$9.0 (1.3) & $+$16.3 (1.5)\\
 tMSE, participants above the limit & $+$4.7 (0.2) & $+$5.7 (0.3) & $+$3.3 (0.2) & $+$4.8 (0.2) & $+$7.7 (0.3)\\
 \addlinespace[2pt]
 Entropy reduction, correct selection (\%) & $+$10.0 (1.9) & $+$9.1 (1.9) & $+$9.1 (1.5) & $+$2.5 (1.7) & $+$2.6 (1.4)\\
-Entropy reduction, participants at the target & 0.0 (0.2) & $+$1.1 (0.2) & $+$1.2 (0.2) & $+$0.1 (0.1) & $+$0.3 (0.2)\\
 Entropy reduction, toxic selection (\%) & $+$0.6 (0.3) & $+$5.0 (1.1) & $+$4.7 (0.9) & $+$12.3 (1.4) & $+$15.0 (1.5)\\
 Entropy reduction, participants above the limit & $+$4.9 (0.2) & $+$5.4 (0.3) & $+$3.2 (0.2) & $+$4.2 (0.2) & $+$7.0 (0.2)\\
 \addlinespace[2pt]
@@ -41,6 +37,6 @@ Comb-BOIN12, toxic selection (\%) & $-$0.3 (0.1) & $-$24.9 (0.6) & $-$21.3 (0.6)
 \vspace{3pt}
 \begin{minipage}{0.92\linewidth}
 \scriptsize\raggedright
-\textit{Note.} Mean paired difference over 1,000 trials (SE); correct and toxic selection in percentage points. One cutoff: defined in the paragraph of that name. Last four rows: the trials of Table~2 (5,000), the recommendation with the rule minus the recommendation without it, which is the treated pair, eliminated or not, of largest $\mu(d)$ for cKG and of highest estimated utility for Comb-BOIN12 (continuous efficacy).
+\textit{Note.} Mean paired difference over 1,000 trials (SE); correct and toxic selection in percentage points. One cutoff: defined in the text. Last four rows: the trials of Table~2 (5,000), the recommendation with the rule minus the recommendation without it, which is the treated combination, eliminated or not, of largest $\mu(d)$ for cKG and of highest estimated utility for Comb-BOIN12 (continuous efficacy).
 \end{minipage}
 \end{table}

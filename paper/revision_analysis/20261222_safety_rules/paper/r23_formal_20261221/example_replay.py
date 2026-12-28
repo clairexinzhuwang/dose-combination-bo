@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""The worked trial of Section 3.4 and Appendix F, replayed from the stored record: the first cKG trial in severe sleep apnea that recommended the target.
+"""The worked trial of Section 3.3 and Appendix F, replayed from the stored record: the first cKG trial in severe sleep apnea that recommended the target.
 The posteriors come from the model classes of the simulation code; the admissible set, the score and its two terms are recomputed here, and every choice and
 every recommendation must equal the stored one. No new trial is simulated.
 Writes EXAMPLE_PATH.csv (one row per cohort), EXAMPLE_DECISION.csv (every admissible pair at the decision for cohort 17) and EXAMPLE_SUMMARY.csv. usage: python3 -B example_replay.py"""

@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""Figure 1: the two sleep apnea surfaces of Willard et al. as used in the simulations. Color and first number: mean fall in the
-apnea-hypopnea index; second number: probability of a limiting event (%). Red line: the 30% limit; heavy frame: the target."""
+"""Figure 1: the two sleep apnea surfaces of Willard et al. as used in the simulations. Shading and upper number: mean reduction of the
+apnea-hypopnea index; lower number: DLT probability (%). Red line: the 30% limit; solid frame: the target; dashed frame: the most effective combination."""
 import os, sys
 from pathlib import Path
 sys.dont_write_bytecode = True; H = Path(__file__).resolve().parent; E = H.parents[1] / "design_fix_20261220"; os.chdir(E); sys.path.insert(0, str(E))
-sys.path.insert(0, str(H.parent / "r23_formal_20261221"))
+sys.path.insert(0, str(H))
 import fig_common as FC   # noqa: E402,F401
 import run_fix as RF   # noqa: E402
 from scipy.stats import norm   # noqa: E402
@@ -25,7 +25,8 @@ for ax, n, t, l in zip(axs, ("OSA-severe", "OSA-mild"), ("Severe disease", "Mild
         ax.text(j, i + .13, f"{e:.1f}", ha="center", va="center", fontsize=7.6, fontweight="bold" if tg else "normal", color="0.05", zorder=4)
         ax.text(j, i - .23, f"{p:.0f}%", ha="center", va="center", fontsize=6.2, color=LIM if ab[(i, j)] else "0.3", fontweight="bold" if tg else "normal", zorder=4)
         if tg: ax.add_patch(Rectangle((j - .47, i - .47), .94, .94, fc="none", ec="0.05", lw=1.7, zorder=5))
-    for (i, j), a in ab.items():   # the limit: edges between a pair above it and an acceptable one
+        if k == max(range(len(s["e"])), key=lambda q: s["e"][q]): assert s["above"][k]; ax.add_patch(Rectangle((j - .45, i - .45), .90, .90, fc="none", ec="0.05", lw=1.1, ls=(0, (3, 2)), zorder=5)); print(n, s["levels"][k], round(float(e), 1), round(float(p)))
+    for (i, j), a in ab.items():   # the limit: edges between a combination above it and an acceptable one
         for di, dj in ((1, 0), (0, 1)):
             q = (i + di, j + dj)
             if q in ab and ab[q] != a:
@@ -36,6 +37,6 @@ for ax, n, t, l in zip(axs, ("OSA-severe", "OSA-mild"), ("Severe disease", "Mild
     ax.set_xlabel("Atomoxetine (mg)", labelpad=3); ax.set_title(t, fontsize=7.6, pad=5, color="0.1"); ax.text(-.02, 1.035, l, transform=ax.transAxes, fontsize=8.5, fontweight="bold", va="bottom", ha="right")
 axs[0].set_ylabel("Aroxybutynin (mg)", labelpad=3)
 cax = fig.add_axes([0.925, 0.2, 0.014, 0.56]); cb = fig.colorbar(plt.cm.ScalarMappable(plt.Normalize(0, 21), CM), cax=cax); cb.outline.set_visible(False); cb.set_ticks([0, 5, 10, 15, 20]); cb.ax.tick_params(labelsize=6.2, length=0, pad=2)
-cb.set_label("Mean fall (events per hour)", fontsize=6.4, labelpad=3)
-fig.legend([Rectangle((0, 0), 1, 1, fc="none", ec="0.05", lw=1.6), Line2D([], [], color=LIM, lw=1.7)], ["Target", "Toxicity limit (30%)"], loc="upper center", bbox_to_anchor=(0.49, 1.0), ncol=2, fontsize=6.8, frameon=False, handlelength=1.5, columnspacing=2.2)
-fig.savefig(H / "fig_osa.pdf"); fig.savefig(H / "fig_osa.png", dpi=220); print("wrote fig_osa.pdf")
+cb.set_label("Mean reduction (events per hour)", fontsize=6.4, labelpad=3)
+fig.legend([Rectangle((0, 0), 1, 1, fc="none", ec="0.05", lw=1.6), Rectangle((0, 0), 1, 1, fc="none", ec="0.05", lw=1.1, ls=(0, (3, 2))), Line2D([], [], color=LIM, lw=1.7)], ["Target (most effective combination within the limit)", "Most effective combination", "Toxicity limit (30%)"], loc="upper center", bbox_to_anchor=(0.49, 1.0), ncol=3, fontsize=6.8, frameon=False, handlelength=1.5, columnspacing=2.2)
+fig.savefig(H / "fig_osa.pdf"); print("wrote fig_osa.pdf")

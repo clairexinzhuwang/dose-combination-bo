@@ -19,7 +19,7 @@ for n in RF.FIVE:
 with open(H / "FORMAL_SURFACES.csv", "w", newline="") as fh:
     w = csv.DictWriter(fh, list(rows[0]), lineterminator="\n"); w.writeheader(); w.writerows(rows)
 print("wrote FORMAL_SURFACES.csv")
-# All 22 scenarios with a pair above the limit and an acceptable pair: how many pairs above the limit are at least as effective as the most effective
+# The 12 scenarios with a combination above the limit and an acceptable one: how many pairs above the limit are at least as effective as the most effective
 # acceptable pair (the target; ties count). Writes FORMAL_SURFACES_ALL.csv.
 allrows = []
 for n in RF.SET:

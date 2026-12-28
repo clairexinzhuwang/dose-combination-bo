@@ -1,8 +1,43 @@
 # Software guide
 
-Start with the [installation and example](README.md#install-and-run).
+The Python package `dose-combination-bo` simulates the four rules of version 1 of
+the paper, with continuous toxicity. It does not contain online cKG or the safety
+rules of the current study.
+
 [What the four rules do](docs/objective_alignment.md) explains cKG, cEI, tMSE
 and entropy in one place. All four use the same models and trial settings.
+
+## Install and run
+
+Python 3.10 or later is required; Python 3.12 is the tested configuration.
+Clone the repository and install it in a virtual environment:
+
+```bash
+git clone https://github.com/clairexinzhuwang/dose-combination-bo.git
+cd dose-combination-bo
+python -m venv .venv
+source .venv/bin/activate
+python -m pip install -c requirements-lock.txt ".[tables]"
+dose-combination-bo list
+dose-combination-bo run --acquisitions cKG,cEI,tmse,entropy --surfaces osa --seeds 2 --budget 12 --serial
+```
+
+If you downloaded a ZIP instead, open the extracted directory and start with
+the `python -m venv .venv` step.
+On Windows, activate with `.venv\Scripts\activate` instead. The last command
+runs a small demonstration. Increase the budget and replicate count for a
+simulation study. The [wheel and source distribution](distributions/) are also
+available.
+
+For one trial in Python:
+
+```python
+import dose_combination_bo as dcb
+
+result = dcb.run_trial("cKG", seed=0, z=0, gamma=0.7, sim="osa", budget=12)
+print(result["selection_status"])
+print(result["rec_true_eff"], result["rec_true_tox"])
+```
 
 ## Settings and output
 

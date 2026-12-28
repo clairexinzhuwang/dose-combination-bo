@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Trials of 20 to 50 participants: cKG against the four published scores and Comb-BOIN12 (contour; continuous or binary efficacy), with all 5,000 trials of the main scenarios behind the comparison (same estimator as h_adj.py; no new simulation).
 A = cKG planned for N participants (replicates 0-999 only, out_size), B = cKG planned for 60 read after N, C = the other design read after N (its decisions do not depend on the planned total; B and C on replicates 0-4999, paired).
-Estimate: mean over 0-999 of (A - B) + mean over 0-4999 of (B - C); variance Var(A-B)/1000 + Var(B-C)/5000 + 2 Cov(A-B, B-C)/5000. raw = A - C on 0-999 (the values behind Table S10).
+Estimate: mean over 0-999 of (A - B) + mean over 0-4999 of (B - C); variance Var(A-B)/1000 + Var(B-C)/5000 + 2 Cov(A-B, B-C)/5000. raw = A - C on 0-999 (the values behind Table S12).
 Reads the stored trial records of design_fix_20261220; writes SIZE_ADJ.csv. usage: python3 -B size_adj.py."""
 import os
 os.environ["NUMBA_CACHE_DIR"] = os.path.join(__import__("tempfile").gettempdir(), "numba_cache"); os.environ["NUMBA_DISABLE_JIT"] = "1"
