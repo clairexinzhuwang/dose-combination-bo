@@ -12,6 +12,7 @@ each table and figure.
 | Simulations and their results | `design_fix_20261220/` |
 | Prior guess of the efficacy surface | `runs_20261224/guess/` |
 | Correlated outcomes | `corr_20261222/` |
+| Other efficacy models | `efficacy_models_20261230/` |
 | Tables, figures and further summaries | `paper/r23_formal_20261221/` |
 
 The other folders hold inputs and modules of this code. `python demo.py` runs one
@@ -19,12 +20,14 @@ simulated trial.
 
 ## Reproduce the numbers
 
-Download `trial_records_20261226.tar.gz` (288 MB unpacked) from the
+Download `trial_records_20261226.tar.gz` (288 MB unpacked) and
+`trial_records_efficacy_models.tar.gz` (20 MB unpacked) from the
 [release](https://github.com/clairexinzhuwang/dose-combination-bo/releases/tag/safety-rules-study-20261226)
 into this folder, then:
 
 ```bash
 tar -xzf trial_records_20261226.tar.gz
+tar -xzf trial_records_efficacy_models.tar.gz
 shasum -a 256 -c RECORDS.sha256
 ```
 

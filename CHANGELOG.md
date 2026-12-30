@@ -1,5 +1,9 @@
 # Changelog
 
+## Research record — 2026-12-30
+
+- Add the comparison of efficacy models (Tables S17 and S18) under `paper/revision_analysis/20261222_safety_rules/efficacy_models_20261230/`; its trial records are a second archive of the release `safety-rules-study-20261226`. Earlier results and trial records are unchanged.
+
 ## Research record — 2026-12-28
 
 - Update the tables, figures and source list of the safety-rules study to the current manuscript, add `demo.py`, and move the installation of the version-1 package to the software guide. Trial records are unchanged.

@@ -1,0 +1,181 @@
+scenario,model,measure,trials,value,minus_gaussian_process,se,beyond_two_se,minus_comb_boin12,se_comb
+Cancer 1,Gaussian process,correct,4000,48.275,0.0,0.0,0,-23.775,1.0324
+Cancer 1,Gaussian process,target,4000,19.678,0.0,0.0,0,-4.0125,0.3742
+Cancer 1,Gaussian process,toxic,4000,0.1,0.0,0.0,0,-0.15,0.0935
+Cancer 1,Gaussian process,above,4000,1.773,0.0,0.0,0,-2.903,0.0867
+Cancer 1,Gaussian process,tried,4000,7.1972,0.0,0.0,0,-2.2492,0.062
+Cancer 1,Gaussian process,treated,4000,85.05,0.0,0.0,0,-11.9,0.5987
+Cancer 1,"normal, n0 = 1",correct,4000,47.8,-0.475,0.9834,0,-24.25,1.0311
+Cancer 1,"normal, n0 = 1",target,4000,16.728,-2.95,0.3294,1,-6.9625,0.3515
+Cancer 1,"normal, n0 = 1",toxic,4000,0.475,0.375,0.1198,1,0.225,0.1346
+Cancer 1,"normal, n0 = 1",above,4000,3.144,1.371,0.0651,1,-1.532,0.0901
+Cancer 1,"normal, n0 = 1",tried,4000,8.8338,1.6365,0.0409,1,-0.6128,0.0669
+Cancer 1,"normal, n0 = 1",treated,4000,81.2,-3.85,0.5658,1,-15.75,0.659
+Cancer 1,"normal, n0 = 0.01",correct,4000,50.475,2.2,1.0014,1,-21.575,1.0287
+Cancer 1,"normal, n0 = 0.01",target,4000,15.762,-3.916,0.3159,1,-7.9285,0.3348
+Cancer 1,"normal, n0 = 0.01",toxic,4000,0.6,0.5,0.1321,1,0.35,0.1413
+Cancer 1,"normal, n0 = 0.01",above,4000,4.227,2.454,0.0732,1,-0.449,0.0945
+Cancer 1,"normal, n0 = 0.01",tried,4000,9.6668,2.4695,0.0438,1,0.2202,0.069
+Cancer 1,"normal, n0 = 0.01",treated,4000,84.975,-0.075,0.5167,0,-11.975,0.602
+Cancer 1,"Gaussian process, no correlation",correct,4000,41.025,-7.25,0.9828,1,-31.025,1.0242
+Cancer 1,"Gaussian process, no correlation",target,4000,16.5065,-3.1715,0.3481,1,-7.184,0.3751
+Cancer 1,"Gaussian process, no correlation",toxic,4000,0.125,0.025,0.075,0,-0.125,0.0968
+Cancer 1,"Gaussian process, no correlation",above,4000,1.613,-0.16,0.0535,1,-3.063,0.0862
+Cancer 1,"Gaussian process, no correlation",tried,4000,7.5055,0.3083,0.0314,1,-1.941,0.0624
+Cancer 1,"Gaussian process, no correlation",treated,4000,71.9,-13.15,0.631,1,-25.05,0.7413
+Cancer 1,"Gaussian process, unknown variance",correct,4000,48.425,0.15,0.3922,0,-23.625,1.0278
+Cancer 1,"Gaussian process, unknown variance",target,4000,19.6345,-0.0435,0.1284,0,-4.056,0.3746
+Cancer 1,"Gaussian process, unknown variance",toxic,4000,0.2,0.1,0.05,1,-0.05,0.1061
+Cancer 1,"Gaussian process, unknown variance",above,4000,1.787,0.014,0.0216,0,-2.889,0.087
+Cancer 1,"Gaussian process, unknown variance",tried,4000,7.2342,0.037,0.0116,1,-2.2122,0.0625
+Cancer 1,"Gaussian process, unknown variance",treated,4000,85.475,0.425,0.1676,1,-11.475,0.5919
+Cancer 1,"Comb-BOIN12, continuous",correct,4000,72.05,23.775,1.0324,1,0.0,0.0
+Cancer 1,"Comb-BOIN12, continuous",target,4000,23.6905,4.0125,0.3742,1,0.0,0.0
+Cancer 1,"Comb-BOIN12, continuous",toxic,4000,0.25,0.15,0.0935,0,0.0,0.0
+Cancer 1,"Comb-BOIN12, continuous",above,4000,4.676,2.903,0.0867,1,0.0,0.0
+Cancer 1,"Comb-BOIN12, continuous",tried,4000,9.4465,2.2492,0.062,1,0.0,0.0
+Cancer 1,"Comb-BOIN12, continuous",treated,4000,96.95,11.9,0.5987,1,0.0,0.0
+Cancer 2,Gaussian process,correct,4000,38.6,0.0,0.0,0,-8.3,1.0621
+Cancer 2,Gaussian process,target,4000,14.7685,0.0,0.0,0,5.497,0.2413
+Cancer 2,Gaussian process,toxic,4000,5.3,0.0,0.0,0,-2.075,0.5216
+Cancer 2,Gaussian process,above,4000,8.4885,0.0,0.0,0,-3.622,0.1681
+Cancer 2,Gaussian process,tried,4000,7.1202,0.0,0.0,0,-1.289,0.0245
+Cancer 2,Gaussian process,treated,4000,85.025,0.0,0.0,0,-8.05,0.6176
+Cancer 2,"normal, n0 = 1",correct,4000,36.175,-2.425,0.9731,1,-10.725,1.067
+Cancer 2,"normal, n0 = 1",target,4000,13.365,-1.4035,0.2736,1,4.0935,0.2237
+Cancer 2,"normal, n0 = 1",toxic,4000,6.025,0.725,0.4762,0,-1.35,0.5288
+Cancer 2,"normal, n0 = 1",above,4000,8.6015,0.113,0.1762,0,-3.509,0.1555
+Cancer 2,"normal, n0 = 1",tried,4000,7.411,0.2908,0.0205,1,-0.9982,0.0254
+Cancer 2,"normal, n0 = 1",treated,4000,83.85,-1.175,0.6188,0,-9.225,0.619
+Cancer 2,"normal, n0 = 0.01",correct,4000,36.1,-2.5,1.0056,1,-10.8,1.0493
+Cancer 2,"normal, n0 = 0.01",target,4000,12.651,-2.1175,0.2684,1,3.3795,0.2047
+Cancer 2,"normal, n0 = 0.01",toxic,4000,5.925,0.625,0.4828,0,-1.45,0.5346
+Cancer 2,"normal, n0 = 0.01",above,4000,8.993,0.5045,0.1764,1,-3.1175,0.1525
+Cancer 2,"normal, n0 = 0.01",tried,4000,7.526,0.4058,0.0217,1,-0.8832,0.0257
+Cancer 2,"normal, n0 = 0.01",treated,4000,84.05,-0.975,0.6209,0,-9.025,0.6228
+Cancer 2,"Gaussian process, no correlation",correct,4000,36.225,-2.375,0.9647,1,-10.675,1.0547
+Cancer 2,"Gaussian process, no correlation",target,4000,13.883,-0.8855,0.2854,1,4.6115,0.2487
+Cancer 2,"Gaussian process, no correlation",toxic,4000,4.1,-1.2,0.437,1,-3.275,0.4904
+Cancer 2,"Gaussian process, no correlation",above,4000,7.6545,-0.834,0.1768,1,-4.456,0.1598
+Cancer 2,"Gaussian process, no correlation",tried,4000,7.1538,0.0335,0.0192,0,-1.2555,0.0246
+Cancer 2,"Gaussian process, no correlation",treated,4000,81.05,-3.975,0.6368,1,-12.025,0.6621
+Cancer 2,"Gaussian process, unknown variance",correct,4000,39.1,0.5,0.3409,0,-7.8,1.0701
+Cancer 2,"Gaussian process, unknown variance",target,4000,14.7705,0.002,0.0872,0,5.499,0.2407
+Cancer 2,"Gaussian process, unknown variance",toxic,4000,5.175,-0.125,0.182,0,-2.2,0.5209
+Cancer 2,"Gaussian process, unknown variance",above,4000,8.509,0.0205,0.0523,0,-3.6015,0.1676
+Cancer 2,"Gaussian process, unknown variance",tried,4000,7.1288,0.0085,0.006,0,-1.2805,0.0245
+Cancer 2,"Gaussian process, unknown variance",treated,4000,84.875,-0.15,0.1732,0,-8.2,0.6211
+Cancer 2,"Comb-BOIN12, continuous",correct,4000,46.9,8.3,1.0621,1,0.0,0.0
+Cancer 2,"Comb-BOIN12, continuous",target,4000,9.2715,-5.497,0.2413,1,0.0,0.0
+Cancer 2,"Comb-BOIN12, continuous",toxic,4000,7.375,2.075,0.5216,1,0.0,0.0
+Cancer 2,"Comb-BOIN12, continuous",above,4000,12.1105,3.622,0.1681,1,0.0,0.0
+Cancer 2,"Comb-BOIN12, continuous",tried,4000,8.4092,1.289,0.0245,1,0.0,0.0
+Cancer 2,"Comb-BOIN12, continuous",treated,4000,93.075,8.05,0.6176,1,0.0,0.0
+Cancer 3,Gaussian process,correct,4000,21.85,0.0,0.0,0,-11.0,0.9663
+Cancer 3,Gaussian process,target,4000,7.652,0.0,0.0,0,-4.4605,0.2885
+Cancer 3,Gaussian process,toxic,4000,2.475,0.0,0.0,0,-13.275,0.6147
+Cancer 3,Gaussian process,above,4000,3.7955,0.0,0.0,0,-1.875,0.1446
+Cancer 3,Gaussian process,tried,4000,7.096,0.0,0.0,0,-1.8338,0.0487
+Cancer 3,Gaussian process,treated,4000,48.725,0.0,0.0,0,-32.725,0.9114
+Cancer 3,"normal, n0 = 1",correct,4000,20.75,-1.1,0.8131,0,-12.1,0.9578
+Cancer 3,"normal, n0 = 1",target,4000,6.44,-1.212,0.2257,1,-5.6725,0.2662
+Cancer 3,"normal, n0 = 1",toxic,4000,2.875,0.4,0.3518,0,-12.875,0.6118
+Cancer 3,"normal, n0 = 1",above,4000,3.446,-0.3495,0.1153,1,-2.2245,0.1346
+Cancer 3,"normal, n0 = 1",tried,4000,7.5385,0.4425,0.0349,1,-1.3913,0.0528
+Cancer 3,"normal, n0 = 1",treated,4000,49.075,0.35,0.8938,0,-32.375,0.8951
+Cancer 3,"normal, n0 = 0.01",correct,4000,22.875,1.025,0.8385,0,-9.975,0.9771
+Cancer 3,"normal, n0 = 0.01",target,4000,6.6455,-1.0065,0.221,1,-5.467,0.2642
+Cancer 3,"normal, n0 = 0.01",toxic,4000,3.925,1.45,0.3701,1,-11.825,0.636
+Cancer 3,"normal, n0 = 0.01",above,4000,4.376,0.5805,0.118,1,-1.2945,0.1402
+Cancer 3,"normal, n0 = 0.01",tried,4000,8.0055,0.9095,0.038,1,-0.9242,0.056
+Cancer 3,"normal, n0 = 0.01",treated,4000,54.625,5.9,0.8819,1,-26.825,0.8914
+Cancer 3,"Gaussian process, no correlation",correct,4000,17.975,-3.875,0.795,1,-14.875,0.947
+Cancer 3,"Gaussian process, no correlation",target,4000,6.5655,-1.0865,0.243,1,-5.547,0.2854
+Cancer 3,"Gaussian process, no correlation",toxic,4000,1.225,-1.25,0.2888,1,-14.525,0.5909
+Cancer 3,"Gaussian process, no correlation",above,4000,1.6445,-2.151,0.1072,1,-4.026,0.1313
+Cancer 3,"Gaussian process, no correlation",tried,4000,6.6188,-0.4772,0.0286,1,-2.311,0.0465
+Cancer 3,"Gaussian process, no correlation",treated,4000,40.6,-8.125,0.8982,1,-40.85,0.8933
+Cancer 3,"Gaussian process, unknown variance",correct,4000,21.975,0.125,0.3153,0,-10.875,0.9696
+Cancer 3,"Gaussian process, unknown variance",target,4000,7.5785,-0.0735,0.0853,0,-4.534,0.2878
+Cancer 3,"Gaussian process, unknown variance",toxic,4000,2.475,0.0,0.1369,0,-13.275,0.6137
+Cancer 3,"Gaussian process, unknown variance",above,4000,3.7925,-0.003,0.0405,0,-1.878,0.1442
+Cancer 3,"Gaussian process, unknown variance",tried,4000,7.1285,0.0325,0.0102,1,-1.8012,0.0487
+Cancer 3,"Gaussian process, unknown variance",treated,4000,49.225,0.5,0.2783,0,-32.225,0.9076
+Cancer 3,"Comb-BOIN12, continuous",correct,4000,32.85,11.0,0.9663,1,0.0,0.0
+Cancer 3,"Comb-BOIN12, continuous",target,4000,12.1125,4.4605,0.2885,1,0.0,0.0
+Cancer 3,"Comb-BOIN12, continuous",toxic,4000,15.75,13.275,0.6147,1,0.0,0.0
+Cancer 3,"Comb-BOIN12, continuous",above,4000,5.6705,1.875,0.1446,1,0.0,0.0
+Cancer 3,"Comb-BOIN12, continuous",tried,4000,8.9298,1.8338,0.0487,1,0.0,0.0
+Cancer 3,"Comb-BOIN12, continuous",treated,4000,81.45,32.725,0.9114,1,0.0,0.0
+"Sleep apnea, severe",Gaussian process,correct,4000,23.825,0.0,0.0,0,-10.175,0.9912
+"Sleep apnea, severe",Gaussian process,target,4000,8.5875,0.0,0.0,0,-1.042,0.3009
+"Sleep apnea, severe",Gaussian process,toxic,4000,4.725,0.0,0.0,0,-4.45,0.5569
+"Sleep apnea, severe",Gaussian process,above,4000,5.817,0.0,0.0,0,0.761,0.1639
+"Sleep apnea, severe",Gaussian process,tried,4000,10.0965,0.0,0.0,0,-0.4572,0.0603
+"Sleep apnea, severe",Gaussian process,treated,4000,60.35,0.0,0.0,0,3.65,1.0826
+"Sleep apnea, severe","normal, n0 = 1",correct,4000,16.925,-6.9,0.8563,1,-17.075,0.933
+"Sleep apnea, severe","normal, n0 = 1",target,4000,4.4555,-4.132,0.2265,1,-5.174,0.2566
+"Sleep apnea, severe","normal, n0 = 1",toxic,4000,3.175,-1.55,0.4324,1,-6.0,0.5218
+"Sleep apnea, severe","normal, n0 = 1",above,4000,3.742,-2.075,0.1344,1,-1.314,0.1342
+"Sleep apnea, severe","normal, n0 = 1",tried,4000,12.6888,2.5922,0.0459,1,2.135,0.0681
+"Sleep apnea, severe","normal, n0 = 1",treated,4000,46.95,-13.4,1.0406,1,-9.75,1.0876
+"Sleep apnea, severe","normal, n0 = 0.01",correct,4000,20.225,-3.6,0.8822,1,-13.775,0.9752
+"Sleep apnea, severe","normal, n0 = 0.01",target,4000,4.762,-3.8255,0.2115,1,-4.8675,0.2458
+"Sleep apnea, severe","normal, n0 = 0.01",toxic,4000,8.1,3.375,0.5271,1,-1.075,0.6127
+"Sleep apnea, severe","normal, n0 = 0.01",above,4000,7.2255,1.4085,0.1367,1,2.1695,0.1452
+"Sleep apnea, severe","normal, n0 = 0.01",tried,4000,14.9555,4.859,0.0524,1,4.4018,0.0761
+"Sleep apnea, severe","normal, n0 = 0.01",treated,4000,69.225,8.875,0.9746,1,12.525,1.0638
+"Sleep apnea, severe","Gaussian process, no correlation",correct,4000,2.05,-21.775,0.698,1,-31.95,0.7794
+"Sleep apnea, severe","Gaussian process, no correlation",target,4000,0.576,-8.0115,0.2072,1,-9.0535,0.2399
+"Sleep apnea, severe","Gaussian process, no correlation",toxic,4000,0.45,-4.275,0.3498,1,-8.725,0.4681
+"Sleep apnea, severe","Gaussian process, no correlation",above,4000,0.7195,-5.0975,0.1235,1,-4.3365,0.1276
+"Sleep apnea, severe","Gaussian process, no correlation",tried,4000,8.5925,-1.504,0.0365,1,-1.9612,0.0576
+"Sleep apnea, severe","Gaussian process, no correlation",treated,4000,4.85,-55.5,0.8239,1,-51.85,0.8635
+"Sleep apnea, severe","Gaussian process, unknown variance",correct,4000,23.7,-0.125,0.3212,0,-10.3,0.9918
+"Sleep apnea, severe","Gaussian process, unknown variance",target,4000,8.5775,-0.01,0.0765,0,-1.052,0.3007
+"Sleep apnea, severe","Gaussian process, unknown variance",toxic,4000,4.65,-0.075,0.1677,0,-4.525,0.5573
+"Sleep apnea, severe","Gaussian process, unknown variance",above,4000,5.9175,0.1005,0.0474,1,0.8615,0.1645
+"Sleep apnea, severe","Gaussian process, unknown variance",tried,4000,10.1182,0.0217,0.0131,0,-0.4355,0.0603
+"Sleep apnea, severe","Gaussian process, unknown variance",treated,4000,60.55,0.2,0.3202,0,3.85,1.0882
+"Sleep apnea, severe","Comb-BOIN12, continuous",correct,4000,34.0,10.175,0.9912,1,0.0,0.0
+"Sleep apnea, severe","Comb-BOIN12, continuous",target,4000,9.6295,1.042,0.3009,1,0.0,0.0
+"Sleep apnea, severe","Comb-BOIN12, continuous",toxic,4000,9.175,4.45,0.5569,1,0.0,0.0
+"Sleep apnea, severe","Comb-BOIN12, continuous",above,4000,5.056,-0.761,0.1639,1,0.0,0.0
+"Sleep apnea, severe","Comb-BOIN12, continuous",tried,4000,10.5538,0.4572,0.0603,1,0.0,0.0
+"Sleep apnea, severe","Comb-BOIN12, continuous",treated,4000,56.7,-3.65,1.0826,1,0.0,0.0
+"Sleep apnea, mild to moderate",Gaussian process,correct,4000,11.8,0.0,0.0,0,-1.825,0.7416
+"Sleep apnea, mild to moderate",Gaussian process,target,4000,4.207,0.0,0.0,0,-0.245,0.1486
+"Sleep apnea, mild to moderate",Gaussian process,toxic,4000,8.075,0.0,0.0,0,-41.275,0.881
+"Sleep apnea, mild to moderate",Gaussian process,above,4000,9.7845,0.0,0.0,0,-7.7315,0.1929
+"Sleep apnea, mild to moderate",Gaussian process,tried,4000,9.313,0.0,0.0,0,-4.7858,0.0494
+"Sleep apnea, mild to moderate",Gaussian process,treated,4000,43.725,0.0,0.0,0,-43.325,0.9356
+"Sleep apnea, mild to moderate","normal, n0 = 1",correct,4000,10.5,-1.3,0.6881,0,-3.125,0.7311
+"Sleep apnea, mild to moderate","normal, n0 = 1",target,4000,3.6235,-0.5835,0.1586,1,-0.8285,0.1235
+"Sleep apnea, mild to moderate","normal, n0 = 1",toxic,4000,9.35,1.275,0.594,1,-40.0,0.8783
+"Sleep apnea, mild to moderate","normal, n0 = 1",above,4000,9.3295,-0.455,0.1805,1,-8.1865,0.1626
+"Sleep apnea, mild to moderate","normal, n0 = 1",tried,4000,10.9335,1.6205,0.0449,1,-3.1652,0.0513
+"Sleep apnea, mild to moderate","normal, n0 = 1",treated,4000,53.925,10.2,1.0562,1,-33.125,0.9221
+"Sleep apnea, mild to moderate","normal, n0 = 0.01",correct,4000,11.4,-0.4,0.701,0,-2.225,0.7285
+"Sleep apnea, mild to moderate","normal, n0 = 0.01",target,4000,3.6835,-0.5235,0.1494,1,-0.7685,0.111
+"Sleep apnea, mild to moderate","normal, n0 = 0.01",toxic,4000,12.075,4.0,0.6343,1,-37.275,0.9012
+"Sleep apnea, mild to moderate","normal, n0 = 0.01",above,4000,11.352,1.5675,0.1819,1,-6.164,0.163
+"Sleep apnea, mild to moderate","normal, n0 = 0.01",tried,4000,11.8085,2.4955,0.0489,1,-2.2902,0.0553
+"Sleep apnea, mild to moderate","normal, n0 = 0.01",treated,4000,61.825,18.1,1.0324,1,-25.225,0.8982
+"Sleep apnea, mild to moderate","Gaussian process, no correlation",correct,4000,6.375,-5.425,0.6222,1,-7.25,0.6629
+"Sleep apnea, mild to moderate","Gaussian process, no correlation",target,4000,2.455,-1.752,0.167,1,-1.997,0.1355
+"Sleep apnea, mild to moderate","Gaussian process, no correlation",toxic,4000,2.075,-6.0,0.482,1,-47.275,0.8175
+"Sleep apnea, mild to moderate","Gaussian process, no correlation",above,4000,3.7185,-6.066,0.1772,1,-13.7975,0.1641
+"Sleep apnea, mild to moderate","Gaussian process, no correlation",tried,4000,8.367,-0.946,0.0381,1,-5.7318,0.0454
+"Sleep apnea, mild to moderate","Gaussian process, no correlation",treated,4000,24.55,-19.175,1.0032,1,-62.5,0.8587
+"Sleep apnea, mild to moderate","Gaussian process, unknown variance",correct,4000,11.775,-0.025,0.2704,0,-1.85,0.7403
+"Sleep apnea, mild to moderate","Gaussian process, unknown variance",target,4000,4.1365,-0.0705,0.056,0,-0.3155,0.1471
+"Sleep apnea, mild to moderate","Gaussian process, unknown variance",toxic,4000,8.05,-0.025,0.2332,0,-41.3,0.8867
+"Sleep apnea, mild to moderate","Gaussian process, unknown variance",above,4000,9.8695,0.085,0.06,0,-7.6465,0.1944
+"Sleep apnea, mild to moderate","Gaussian process, unknown variance",tried,4000,9.3268,0.0138,0.0143,0,-4.772,0.0497
+"Sleep apnea, mild to moderate","Gaussian process, unknown variance",treated,4000,43.5,-0.225,0.3382,0,-43.55,0.9306
+"Sleep apnea, mild to moderate","Comb-BOIN12, continuous",correct,4000,13.625,1.825,0.7416,1,0.0,0.0
+"Sleep apnea, mild to moderate","Comb-BOIN12, continuous",target,4000,4.452,0.245,0.1486,0,0.0,0.0
+"Sleep apnea, mild to moderate","Comb-BOIN12, continuous",toxic,4000,49.35,41.275,0.881,1,0.0,0.0
+"Sleep apnea, mild to moderate","Comb-BOIN12, continuous",above,4000,17.516,7.7315,0.1929,1,0.0,0.0
+"Sleep apnea, mild to moderate","Comb-BOIN12, continuous",tried,4000,14.0988,4.7858,0.0494,1,0.0,0.0
+"Sleep apnea, mild to moderate","Comb-BOIN12, continuous",treated,4000,87.05,43.325,0.9356,1,0.0,0.0

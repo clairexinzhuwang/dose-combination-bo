@@ -1,13 +1,13 @@
 # Sources of the tables, figures and numbers
 
-`D/` is `design_fix_20261220/`, `P/` is `paper/r23_formal_20261221/` and `G/` is
-`runs_20261224/guess/`. Result files are `.csv`. Scenario names in the files:
+`D/` is `design_fix_20261220/`, `P/` is `paper/r23_formal_20261221/`, `G/` is
+`runs_20261224/guess/` and `E/` is `efficacy_models_20261230/`. Result files are `.csv`. Scenario names in the files:
 `CB12-S12`, `CANCER` and `CB12-S4` are Cancer 1, 2 and 3; `OSA-severe` and
 `OSA-mild` are severe and mild to moderate sleep apnea.
 
 ## Tables and figures
 
-| Paper | File in `P/` | Result files | Script |
+| Paper | File (in `P/` unless marked) | Result files | Script |
 |---|---|---|---|
 | Figure 1 | `fig_osa.pdf` | scenario settings | `P/fig_osa.py` |
 | Figure 2 | `fig_size.pdf` | `D/FORMAL_SIZE`, `D/FORMAL_MORE`, `P/SIZE_CB12C` | `P/fig_size.py` |
@@ -31,6 +31,8 @@
 | Table S14 | `tab_corr.tex` | `corr_20261222/FORMAL_CORR` | `corr_20261222/ana_corr.py -0.8,-0.2,0.2,0.8` |
 | Table S15 | `tab_expath.tex` | `P/EXAMPLE_PATH` | `P/example_replay.py` |
 | Table S16 | `tab_guessall.tex` | `G/GUESS_0_5000`, `G/GUESS_0_1000` | `G/read_guess.py LO HI` |
+| Table S17 | `E/tab_effmodel.tex` | `E/TABLE_S17` | `E/table_s17.py` |
+| Table S18 | `E/tab_effother.tex` | `E/TABLE_S18` | `E/table_s18.py` |
 
 ## Numbers in the text
 
@@ -53,6 +55,7 @@ the script `name.py` writes `NAME.csv`; the exceptions are listed.
 | `corr_20261222/FORMAL_CORR_MECH`, `FORMAL_CORR_SPLIT` | `corr_20261222/ana_corr_mech.py` |
 | `P/THRESHOLD`: *w*\* and its intervals in Appendix D | `P/threshold.py` |
 | `P/LEAST_LOSS` | `P/break_even_scores.py` |
+| `E/W_STAR_INTERVAL`: *w*\* and its intervals in Appendix G | `E/w_star_interval.py` |
 | `P/GREEDY_STAY` | `P/early_dlt.py` |
 | `P/EXAMPLE_DECISION`, `P/EXAMPLE_SUMMARY` | `P/example_replay.py` |
 | `P/M_ADJ` | `P/h_adj.py` |
@@ -74,6 +77,7 @@ The cutoffs of the safety rules follow from Appendix A: `tau0` is stored in
 |---|---|
 | `D/out_*/`, `corr_20261222/out_corr/` | the `run_*.py` files of the same folder |
 | `G/out/` | `G/guess_runs.py`, `G/guess_runs2.py` |
+| `E/out/` | `E/run.py`, with the models in `E/engine.py` |
 | `runs_20261224/fairness/` | `P/fair_rules.py run`, `P/drug_order.py run`, `P/integration_check.py run`, `same_prior.py` |
 | `runs_20261224/final_rule/split_*.csv` | `split.py` |
 | `runs_20261224/known_efficacy/out_door/` | `door_paper.py` |
