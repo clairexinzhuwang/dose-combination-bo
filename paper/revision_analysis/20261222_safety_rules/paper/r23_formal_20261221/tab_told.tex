@@ -9,9 +9,9 @@
 \midrule
 Limit $\phi$ and grid & Given & Given & Given\\
 Starting combinations & Given & Given & Follow from its priors\\
-Prior, DLT probability & Same at every combination: median $\phi$, worth one participant; neighboring combinations correlated & Same at every combination: uniform; combinations independent; used only to eliminate combinations & $0.10+0.04k$, worth one participant\\
-Prior, efficacy & No guess of the surface: the same mean at every combination, estimated from the trial; neighboring combinations correlated & Uniform for the response probability and the utility, the same at every combination and kept until the combination is tested; in the final response model, median 50\% at every combination, wider toward the corners of the grid & Mean $1.0+0.025k$ SDs above $M$, worth one participant\\
-Outcome SD & Estimated & Estimated (continuous efficacy) & True value\\
+Prior, DLT probability & Same at every combination: median $\phi$, effective sample size 1; neighboring combinations correlated & Same at every combination: uniform; combinations independent; used only to eliminate combinations & Estimate $0.10+0.04k$ with the weight of one participant; combinations independent\\
+Prior, efficacy & No guess of the surface: the same mean at every combination, estimated from the trial; neighboring combinations correlated & Uniform for the response probability and the utility, the same at every combination and kept until the combination is tested; in the final response model, median 50\% at every combination, wider toward the corners of the grid & Mean $1.0+0.025k$ SDs above $M$, effective sample size 1; combinations independent\\
+Outcome SD & Estimated & Estimated (continuous efficacy) & Estimated at each combination; outcomes and priors in units of the true value\\
 Lowest efficacy of value & $M$: response rate of 20\% in the Comb-BOIN12 scenarios, no change from baseline in Cancer~2 and sleep apnea & Response rate of 20\% in every scenario & $M$\\
 Response threshold & None & Section~4.2 & None\\
 Trial size; later patients & 60; $H=100$ & Not used & Not used\\
